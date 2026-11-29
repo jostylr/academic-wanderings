@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Use the inverse map and the initial density to compute the quantum force, then solve a changing Gaussian width.">
+  <title>An equation for an entire cloud of paths · Academic Wanderings</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.19.1/dist/katex.min.css"
+    integrity="sha384-WwGtaC6ywCHxA5cstpj/3+xIZvTez8dq2IcBQaXRkenHZ7FVVq1ZROtURwfbtTlG" crossorigin="anonymous">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.19.1/dist/katex.min.js"
+    integrity="sha384-a1WQdjRj162i159OYq041X6I4K8NenkrI09LlPmiHg0YOb7CR+wJOraXwK9abpnE" crossorigin="anonymous"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.19.1/dist/contrib/auto-render.min.js"
+    integrity="sha384-bjyGPfbij8/NDKJhSGZNP/khQVgtHUE5exjm4Ydllo42FwIgYsdLO2lXGmRBf5Mz" crossorigin="anonymous"></script>
+  <script defer src="math.js"></script>
+</head>
+<body>
+  <main class="page page--article">
+    <nav class="site-header" aria-label="Site"><a class="site-title" href="index.html">Academic Wanderings</a><a href="browse.html">Browse all pages</a></nav>
+    <nav class="page-context" aria-label="Page topics"><a class="topic-label" href="trajectory-iterations.html">Quantum trajectory methods</a><a class="tag" href="browse.html?category=explanation">Explanation</a><a class="tag" href="browse.html?tag=jacobians">Jacobians</a><a class="tag" href="browse.html?tag=wave-packets">Wave packets</a><a class="tag" href="browse.html?tag=transport">Transport</a></nav>
+    <article class="taylor-article">
+      <header><p class="eyebrow">Explanation · Quantum trajectory methods</p><h1>An equation for an entire cloud of paths</h1></header>
+      <p class="lede">Can the amplitude be eliminated from the equation of motion? Yes locally, provided we retain the whole flow and its initial density. Here is a one-dimensional derivation that keeps the order of the derivatives visible.</p>
+      <h2>Differentiate in the right coordinates</h2>
+      <p>Take a smooth nodeless scalar wave with constant mass \(m\), real potential \(V\), and an orientation-preserving flow \(X(a,t)\) on the line. Write \(J=X_a\), \(B=J^{-1}\partial_a\), and \(r(a,t)=\sqrt{\rho_0(a)/J(a,t)}\). Since \(\partial_x\) at \(X(a,t)\) acts as \(B\), the quantum force gives the closed equation</p>
+      <div class="math-display">\[mX_{tt}=-V'(X)+\frac{\hbar^2}{2m}\,B\!\left(\frac{B^2r}{r}\right).\]</div>
+      <p>Indeed \(r=R\circ X\) by mass conservation, and each further Eulerian derivative costs another application of \(B\), including differentiation of its coefficient. Because \(r\) already contains \(X_a\), the result can involve four label derivatives of \(X\). Use \(X(a,0)=a\) and \(X_t(a,0)=S'_0(a)/m\). This derivation avoids expanding the long tensor expression in the dissertation. The construction also has an intrinsic form.</p>
+      <h2>Pull the metric back to the labels</h2>
+      <p>Let \(X_t\) be a smooth local diffeomorphism on a Riemannian manifold with fixed metric \(g\) and Levi-Civita connection. Set \(h_t=X_t^*g\), \(J=\mathrm{vol}_{h_t}/\mathrm{vol}_g\) (a ratio of volume densities), and \(r=\sqrt{\rho_0/J}\). At each time \(X_t\) is a local isometry from label space with metric \(h_t\) to physical space with metric \(g\). Therefore \((\Delta_g R)\circ X_t=\Delta_{h_t}r\) and gradients push forward by \(dX_t\). The force law becomes</p>
+      <div class="math-display">\[m\nabla_t\dot X=-\operatorname{grad}_g V\circ X_t+
+        \frac{\hbar^2}{2m}\,dX_t\!\left[\operatorname{grad}_{h_t}
+        \left(\frac{\Delta_{h_t}r}{r}\right)\right].\]</div>
+      <p>Here \(\Delta=\mathrm{div}\,\mathrm{grad}\), and the acceleration is along each physical path. On the line \(h=J^2 da^2\), so \(\Delta_h r=J^{-1}\partial_a(J^{-1}\partial_a r)=B^2r\). This reproduces the one-dimensional formula including derivatives of the inverse Jacobian. This compact identity restates the smooth scalar dynamics on an invertible patch. Continuing through a singular flow or proving well-posedness from rough data is a separate problem.</p>
+      <h2>A solution whose width does real work</h2>
+      <p>Set \(X=c(t)+b(t)a\), \(b&gt;0\), \(c(0)=0,\ b(0)=1\), and take \(R_0(a)\propto e^{-a^2/(2w^2)}\). Then \(R_{xx}/R=(x-c)^2/(w^4 b^4)-1/(w^2 b^2)\). In \(V=m\omega^2 x^2/2\), equating the constant and linear terms in \(a\) gives</p>
+      <div class="math-display">\[\ddot c=-\omega^2 c,\qquad \ddot b+\omega^2 b=\frac{\hbar^2}{m^2w^4 b^3}.\]</div>
+      <p>With zero initial width velocity and \(\omega&gt;0\), \(b^2=\cos^2(\omega t)+[\hbar/(m\omega w^2)]^2\sin^2(\omega t)\). The ground-state width \(w^2=\hbar/(m\omega)\) stays fixed. In the free limit one obtains \(b^2=1+[\hbar t/(mw^2)]^2\). For a squeezed packet the cloud first compresses or expands and the inverse-cubic force keeps the width positive. No numerical regularization at a node was needed for this example. <a href="bohmian-trajectories.html">Compare with Gaussian paths calculated from the wave</a>.</p>
+      <p>Knowing the paths in this example still leaves an inverse question. Which information about the initial amplitude was essential to the calculation? <a href="inverse-velocity.html">Recovering a wave from its velocities</a>.</p>
+      <p>Thesis source · <a href="https://jostylr.com/pdfs/thesis.pdf#page=157">James Taylor, <cite>Connections with Bohmian Mechanics</cite>, §§7.5–7.6</a>.</p>
+    </article>
+    <footer><nav class="reading-path" aria-label="Related pages"><ul><li><a href="browse.html?topic=trajectory-methods">Quantum trajectory methods catalogue</a></li><li><a href="inverse-velocity.html">Can velocities reveal the wave function?</a></li></ul></nav></footer>
+  </main>
+</body>
+</html>

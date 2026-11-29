@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Follow a double exchange in a plane and test when an internal Hamiltonian can distinguish two choices of sign.">
+  <title>When do exchange phases distinguish theories? · Academic Wanderings</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.19.1/dist/katex.min.css"
+    integrity="sha384-WwGtaC6ywCHxA5cstpj/3+xIZvTez8dq2IcBQaXRkenHZ7FVVq1ZROtURwfbtTlG" crossorigin="anonymous">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.19.1/dist/katex.min.js"
+    integrity="sha384-a1WQdjRj162i159OYq041X6I4K8NenkrI09LlPmiHg0YOb7CR+wJOraXwK9abpnE" crossorigin="anonymous"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.19.1/dist/contrib/auto-render.min.js"
+    integrity="sha384-bjyGPfbij8/NDKJhSGZNP/khQVgtHUE5exjm4Ydllo42FwIgYsdLO2lXGmRBf5Mz" crossorigin="anonymous"></script>
+  <script defer src="math.js"></script>
+  <script type="module" src="thesis-explorations.mjs"></script>
+</head>
+<body>
+  <main class="page page--article">
+    <nav class="site-header" aria-label="Site"><a class="site-title" href="index.html">Academic Wanderings</a><a href="browse.html">Browse all pages</a></nav>
+    <nav class="page-context" aria-label="Page topics"><a class="topic-label" href="identical-particles.html">Particle identity</a><a class="tag" href="browse.html?category=exploratory">Exploratory</a><a class="tag" href="browse.html?tag=holonomy">Holonomy</a><a class="tag" href="browse.html?tag=topology">Topology</a><a class="tag" href="browse.html?tag=identical-particles">Identical particles</a></nav>
+    <article class="taylor-article">
+      <header><p class="eyebrow">Exploratory · Particle identity</p><h1>When do exchange phases distinguish theories?</h1></header>
+      <p class="lede">Two identical points in a plane can exchange clockwise or counterclockwise. A movie of the positions returns to the same unordered endpoints in both cases. Joining two clockwise exchanges winds the relative direction all the way around the collision point. In the plane the loop cannot shrink without a collision.</p>
+      <h2>Wind the pair</h2>
+      <p>Keep the midpoint fixed, with positions \(\pm(\cos u,\sin u)\). A change \(u:0\to\pi\) is one exchange. For a scalar character assign its counterclockwise generator the phase \(e^{i\alpha}\). After \(k\) such exchanges the phase is \(e^{ik\alpha}\). For \(\alpha=\pi/2\), one exchange contributes \(i\) and two give \(-1\). In three spatial dimensions the relative direction instead ranges over \(\mathbb{RP}^2\); two exchanges contract there. A scalar character must then satisfy \(e^{2i\alpha}=1\). These conclusions assume collision-free motion. In a multiply connected physical space there can also be loops in which a particle goes around a hole without exchanging partners.</p>
+      <section class="experiment" data-model="exchange" aria-label="Exchange two points" hidden>
+        <h3>Exchange two points</h3>
+        <label for="turns">Number of counterclockwise exchanges <output for="turns">1</output></label>
+        <input id="turns" type="range" min="0" max="4" step="1" value="1">
+        <label for="progress">Fraction of path traversed <output for="progress">1</output></label>
+        <input id="progress" type="range" min="0" max="1" step="0.01" value="1">
+        <label for="angle">Exchange phase in units of π <output for="angle">0.5</output></label>
+        <input id="angle" type="range" min="0" max="2" step="0.05" value="0.5">
+        <canvas role="img" aria-label="Relative motion in a plane. The line joins the current pair. The detector reading compares the exchange to an unwound reference." style="width:100%;height:13rem"></canvas>
+        <p>Relative motion in a plane. The line joins the current pair. The detector reading compares the exchange to an unwound reference.</p>
+        <p role="status"></p>
+        </section>
+      <p>A phase on a single arm is visible only relative to another amplitude. Recombine equal arms with zero relative dynamical phase and equal beam-splitter amplitudes: the bright-port probability is \((1+\cos k\alpha)/2\). Turning the angle control changes the <em>assumed representation</em>; moving the points in a fixed theory cannot continuously change that representation.</p>
+      <h2>What if the phase is a matrix?</h2>
+      <p>A candidate loop matrix \(U\) must preserve the chosen dynamics. In a parallel frame an internal potential \(V\) must commute with \(U\) when both refer to the same lifted local data. If the family of allowed spin couplings acts irreducibly, its commutant consists only of scalars. For example, a matrix commuting with both \(\sigma_x\) and \(\sigma_z\) on \(\mathbb C^2\) is scalar. A single diagonal coupling leaves extra matrices available. This finite-dimensional argument explains where a restriction comes from; genericity of physical potentials or states is an additional assumption. <a href="https://arxiv.org/abs/quant-ph/0601076">Dürr et al. on parallel periodicity sections</a>.</p>
+      <p>Conversely, distinct twists can describe equivalent dynamics. On a bundle \(B\oplus F\) carrying one trivial and one sign line, twisting by the sign interchanges the two summands. Swapping them restores the original holonomy. For the Hermitian potential with real entries \(\left(\begin{smallmatrix}a&b\\b&d\end{smallmatrix}\right)\) in corresponding local frames, that swap intertwines the same potential when \(a=d\). If the channels have unequal assigned energies, this particular equivalence fails. One must compare the Hamiltonian and position records along with the loop matrix. <a href="exchange-bundle-frames.html">Triviality of the underlying bundle</a> · <a href="permutation-wave.html">A different argument from permutations</a>.</p>
+      <p>Thesis source · <a href="https://jostylr.com/pdfs/thesis.pdf#page=99">James Taylor, <cite>Connections with Bohmian Mechanics</cite>, §§5.2–5.5</a>.</p>
+    </article>
+    <footer><nav class="reading-path" aria-label="Related pages"><ul><li><a href="browse.html?topic=particle-identity">Particle identity catalogue</a></li><li><a href="permutation-wave.html">What exactly gets permuted with the particles?</a></li></ul></nav></footer>
+  </main>
+</body>
+</html>

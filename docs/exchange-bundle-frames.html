@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Classify the two-particle spin bundles in three dimensions using an explicit frame and a determinant obstruction.">
+  <title>Does an exchange sign prevent a global frame? · Academic Wanderings</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.19.1/dist/katex.min.css"
+    integrity="sha384-WwGtaC6ywCHxA5cstpj/3+xIZvTez8dq2IcBQaXRkenHZ7FVVq1ZROtURwfbtTlG" crossorigin="anonymous">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.19.1/dist/katex.min.js"
+    integrity="sha384-a1WQdjRj162i159OYq041X6I4K8NenkrI09LlPmiHg0YOb7CR+wJOraXwK9abpnE" crossorigin="anonymous"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.19.1/dist/contrib/auto-render.min.js"
+    integrity="sha384-bjyGPfbij8/NDKJhSGZNP/khQVgtHUE5exjm4Ydllo42FwIgYsdLO2lXGmRBf5Mz" crossorigin="anonymous"></script>
+  <script defer src="math.js"></script>
+</head>
+<body>
+  <main class="page page--article">
+    <nav class="site-header" aria-label="Site"><a class="site-title" href="index.html">Academic Wanderings</a><a href="browse.html">Browse all pages</a></nav>
+    <nav class="page-context" aria-label="Page topics"><a class="topic-label" href="identical-particles.html">Particle identity</a><a class="tag" href="browse.html?category=explanation">Explanation</a><a class="tag" href="browse.html?tag=identical-particles">Identical particles</a><a class="tag" href="browse.html?tag=topology">Topology</a><a class="tag" href="browse.html?tag=vector-bundles">Vector bundles</a></nav>
+    <article class="taylor-article">
+      <header><p class="eyebrow">Explanation · Particle identity</p><h1>Does an exchange sign prevent a global frame?</h1></header>
+      <p class="lede">An exchange can return a parallel vector with the opposite sign. On a circle even a topologically trivial complex line can have that holonomy. Does the fermionic sign line over <em>unordered particle positions</em> actually lack a global nonzero section? For two collision-free points in three dimensions we can answer using the direction joining them.</p>
+      <h2>One sign line and two</h2>
+      <p>Remove the center of mass and the positive separation. The remaining space is \(S^2/(n\sim -n)=\mathbb{RP}^2\). A section of the complex sign line \(L\) lifts to an odd complex function on \(S^2\). If it never vanished, dividing by its modulus would give an odd map to \(S^1\). On the equator that map must have odd winding: its phase advances by an odd multiple of \(\pi\) over a half-turn. Yet the equator bounds a hemisphere over which the map extends, forcing winding zero. Thus \(L\) is nontrivial even if we forget the connection.</p>
+      <p>Two copies behave differently. The matrix \(n_x\sigma_x+n_y\sigma_y+n_z\sigma_z\) is unitary for \(|n|=1\) and changes sign under \(n\mapsto -n\). Its columns descend to two everywhere independent sections of \(L\oplus L\). The resulting frame need not be parallel. Consequently a sum of trivial and sign lines is trivial if the sign multiplicity is even; for odd multiplicity its determinant is \(L\), which rules out a frame. <a href="https://arxiv.org/abs/1403.3705">Goldstein, Taylor, Tumulka, and Zanghì on the fermionic line</a>.</p>
+      <h2>Count the swapping tensor factors</h2>
+      <p>With one-point internal dimension \(d=2s+1\), exchange swaps the two factors in \(\mathbb C^d\otimes\mathbb C^d\). Its symmetric and alternating subspaces have dimensions \(d(d+1)/2\) and \(d(d-1)/2\). Ordinary tensor exchange therefore has \(d(d-1)/2\) sign lines. Twisting by the fermionic character interchanges the eigenspaces, giving \(d(d+1)/2\) sign lines.</p>
+      <table><caption>Underlying complex bundles for two points in three dimensions</caption><thead><tr><th>Internal dimension modulo four</th><th>Ordinary exchange</th><th>Sign-twisted exchange</th></tr></thead><tbody><tr><td>0</td><td>Trivial</td><td>Trivial</td></tr><tr><td>1</td><td>Trivial</td><td>Nontrivial</td></tr><tr><td>2</td><td>Nontrivial</td><td>Nontrivial</td></tr><tr><td>3</td><td>Nontrivial</td><td>Trivial</td></tr></tbody></table>
+      <h2>What survives a third particle?</h2>
+      <p>Hold \(N-2\) particles fixed outside a small ball and exchange the remaining two inside it. On this copy of \(\mathbb{RP}^2\) each multiplicity acquires a factor \(d^{N-2}\). An odd sign multiplicity on restriction proves nontriviality of the original bundle. With odd \(d\) this detects the ordinary bundle for \(d=3\bmod4\) and its sign twist for \(d=1\bmod4\). A trivial restriction gives no global trivialization for the undetected cases. The determinant argument avoids a problematic exterior-power formula in the legacy draft. These are bundle calculations; no relation between physical spin and the choice of exchange statistics follows from them. <a href="species-bundles.html">How the bundles enter the wave equation</a>.</p>
+      <p>Thesis source · <a href="https://jostylr.com/pdfs/thesis.pdf#page=173">James Taylor, <cite>Connections with Bohmian Mechanics</cite>, §5.6 and Appendix D</a>.</p>
+    </article>
+    <footer><nav class="reading-path" aria-label="Related pages"><ul><li><a href="browse.html?topic=particle-identity">Particle identity catalogue</a></li><li><a href="tensor-contractions.html">Tensor contractions without numbering the slots</a></li></ul></nav></footer>
+  </main>
+</body>
+</html>

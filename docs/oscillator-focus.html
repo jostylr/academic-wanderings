@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Track neighboring classical rays through a focus and recover the missing phase from the oscillator spectrum.">
+  <title>The phase of a packet at an oscillator focus · Academic Wanderings</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.19.1/dist/katex.min.css"
+    integrity="sha384-WwGtaC6ywCHxA5cstpj/3+xIZvTez8dq2IcBQaXRkenHZ7FVVq1ZROtURwfbtTlG" crossorigin="anonymous">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.19.1/dist/katex.min.js"
+    integrity="sha384-a1WQdjRj162i159OYq041X6I4K8NenkrI09LlPmiHg0YOb7CR+wJOraXwK9abpnE" crossorigin="anonymous"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.19.1/dist/contrib/auto-render.min.js"
+    integrity="sha384-bjyGPfbij8/NDKJhSGZNP/khQVgtHUE5exjm4Ydllo42FwIgYsdLO2lXGmRBf5Mz" crossorigin="anonymous"></script>
+  <script defer src="math.js"></script>
+  <script type="module" src="thesis-explorations.mjs"></script>
+</head>
+<body>
+  <main class="page page--article">
+    <nav class="site-header" aria-label="Site"><a class="site-title" href="index.html">Academic Wanderings</a><a href="browse.html">Browse all pages</a></nav>
+    <nav class="page-context" aria-label="Page topics"><a class="topic-label" href="trajectory-iterations.html">Quantum trajectory methods</a><a class="tag" href="browse.html?category=exploratory">Exploratory</a><a class="tag" href="browse.html?tag=jacobians">Jacobians</a><a class="tag" href="browse.html?tag=wave-packets">Wave packets</a><a class="tag" href="browse.html?tag=transport">Transport</a></nav>
+    <article class="taylor-article">
+      <header><p class="eyebrow">Exploratory · Quantum trajectory methods</p><h1>The phase of a packet at an oscillator focus</h1></header>
+      <p class="lede">Send a fan of classical paths from \(y\) with different starting momenta \(p\). An oscillator brings the entire fan to \(-y\) at half a period. The classical paths run smoothly through the focus. It is the attempt to label them by their endpoints that fails.</p>
+      <h2>What diverges in the kernel?</h2>
+      <p>For mass \(m\), frequency \(\omega&gt;0\), and \(u=\omega t\), the endpoint is \(x=y\cos u+p\sin u/(m\omega)\). Its derivative with respect to \(p\) is \(J=\sin u/(m\omega)\). At \(u=\pi\) all final positions coincide regardless of \(p\). This point-source fan differs from the initially parallel fan in the <a href="jacobian-exploration.html">transport exploration</a>.</p>
+      <p>Away from positive-time foci let \(k=\lfloor u/\pi\rfloor\). The oscillator kernel is</p>
+      <div class="math-display">\[K(x,t;y)=\sqrt{\frac{m\omega}{2\pi\hbar|\sin u|}}\exp\!\left[\frac{i m\omega((x^2+y^2)\cos u-2xy)}{2\hbar\sin u}-\frac{i\pi}{4}-\frac{ik\pi}{2}\right].\]</div>
+      <p>The exponent contains the classical action and the phase of the continued square root. At short times it agrees with the free kernel. The transport amplitude is independent of \(x\) between foci, so its second spatial derivative vanishes. Together with the quadratic action this makes the semiclassical expression exact on those intervals. The point-source kernel is a distribution and cannot itself be normalized as an incoming packet.</p>
+      <h2>A check exactly where the formula breaks</h2>
+      <p>The \(n\)th energy eigenstate picks up \(e^{-i(n+1/2)\pi}=-i(-1)^n\) at half a period. Its parity is \((-1)^n\). Superposing states therefore gives \(\psi(x,\pi/\omega)=-i\psi(-x,0)\) for every initial packet. At a full period the state is \(-\psi(x,0)\). The density returns to its initial shape, and a reference arm would be needed to see the relative phase. This spectral argument fixes the choice of phase when the kernel is continued through the focus. <a href="https://qm.qft.org/dynamics/harmonic-oscillator-propagator/">Harmonic-oscillator propagator and continuation</a>.</p>
+      <section class="experiment" data-model="focus" aria-label="Focus a fan of oscillator paths" hidden>
+        <h3>Focus a fan of oscillator paths</h3>
+        <label for="time">Time in units of π <output for="time">0.75</output></label>
+        <input id="time" type="range" min="0" max="2" step="0.01" value="0.75">
+        <canvas role="img" aria-label="Time in units of π runs horizontally. Height gives the ray position for five initial momenta in oscillator units." style="width:100%;height:13rem"></canvas>
+        <p>Time in units of π runs horizontally. Height gives the ray position for five initial momenta in oscillator units.</p>
+        <p role="status"></p>
+        </section>
+      <p>Try just before, at, and just after half a period. At the exact focus a delta kernel implements reflection; inserting a tiny denominator in the regular kernel would conceal the mechanism. In higher dimensions the Maslov index keeps track of how a transported space of rays crosses a singular projection, including multiplicity and orientation conventions. An unsigned list of determinant zeros loses that information. These are classical rays for constructing a propagator. The Bohmian paths of a finite Gaussian can remain well separated through the same instant.</p>
+      <p>Thesis source · <a href="https://jostylr.com/pdfs/thesis.pdf#page=154">James Taylor, <cite>Connections with Bohmian Mechanics</cite>, §7.4 and Appendix F.4 (printed pp. 179–180)</a>.</p>
+    </article>
+    <footer><nav class="reading-path" aria-label="Related pages"><ul><li><a href="browse.html?topic=trajectory-methods">Quantum trajectory methods catalogue</a></li><li><a href="trajectory-iterations.html">Can a family of paths solve Schrödinger’s equation?</a></li></ul></nav></footer>
+  </main>
+</body>
+</html>

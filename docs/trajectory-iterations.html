@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Follow both proposed iterations from a trial motion to a new one, and measure their error against an exact oscillator packet.">
+  <title>Can a family of paths solve Schrödinger’s equation? · Academic Wanderings</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.19.1/dist/katex.min.css"
+    integrity="sha384-WwGtaC6ywCHxA5cstpj/3+xIZvTez8dq2IcBQaXRkenHZ7FVVq1ZROtURwfbtTlG" crossorigin="anonymous">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.19.1/dist/katex.min.js"
+    integrity="sha384-a1WQdjRj162i159OYq041X6I4K8NenkrI09LlPmiHg0YOb7CR+wJOraXwK9abpnE" crossorigin="anonymous"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.19.1/dist/contrib/auto-render.min.js"
+    integrity="sha384-bjyGPfbij8/NDKJhSGZNP/khQVgtHUE5exjm4Ydllo42FwIgYsdLO2lXGmRBf5Mz" crossorigin="anonymous"></script>
+  <script defer src="math.js"></script>
+  <script type="module" src="thesis-explorations.mjs"></script>
+</head>
+<body>
+  <main class="page page--article">
+    <nav class="site-header" aria-label="Site"><a class="site-title" href="index.html">Academic Wanderings</a><a href="browse.html">Browse all pages</a></nav>
+    <nav class="page-context" aria-label="Page topics"><a class="topic-label" href="trajectory-iterations.html">Quantum trajectory methods</a><a class="tag" href="browse.html?category=my-work">My Work</a><a class="tag" href="browse.html?tag=wave-packets">Wave packets</a><a class="tag" href="browse.html?tag=jacobians">Jacobians</a><a class="tag" href="browse.html?tag=transport">Transport</a></nav>
+    <article class="taylor-article">
+      <header><p class="eyebrow">My Work · Quantum trajectory methods</p><h1>Can a family of paths solve Schrödinger’s equation?</h1></header>
+      <p class="lede">Usually we first solve for a wave, then move the particles it guides. Chapter 7 of James Taylor’s dissertation asks whether we can run that calculation the other way. Guess how an entire cloud moves. Its compression gives an amplitude. Can that amplitude tell us how to improve the guess?</p>
+      <h2>What one guess buys us</h2>
+      <p>Take one scalar particle on the line, a smooth real potential \(V\), and initial data \(\psi_0=P e^{iT/\hbar}\) with positive amplitude \(P\). Let \(X(a,t)\) carry the starting label \(a\) to its trial position, with \(X(a,0)=a\) and \(J=\partial_a X&gt;0\). A parcel keeps its probability, so \(R(X,t)=P(a)/\sqrt J\). This determines an effective potential throughout the region swept out by the trial cloud,</p>
+      <div class="math-display">\[U=V-\frac{\hbar^2}{2m}\frac{\partial_x^2 R}{R}.\]</div>
+      <p>To obtain the force at one path you need information about neighboring paths. A single measured trajectory does not supply \(J\), much less the spatial derivatives of \(R\). <a href="jacobians-characteristics.html">Derive the density transport law</a>.</p>
+      <h2>Two updates that share a fixed point</h2>
+      <p><strong>A1 follows the old paths to calculate an action.</strong> Carry the initial action \(T(a)\) along each trial path and add \(\int_0^t[m\dot X^2/2-U(X,s)]\,ds\). Invert the trial map to express the result as \(S_{\rm new}(x,t)\). Launch a new family from the same starting labels using \(\dot X_{\rm new}=\partial_x S_{\rm new}(X_{\rm new},t)/m\). The action used the old paths. Its gradient now supplies a new velocity.</p>
+      <p><strong>A2 follows a new force field.</strong> Use the same old density to construct \(U\). Solve \(m\ddot X_{\rm new}=-\partial_x U(X_{\rm new},t)\), with \(X_{\rm new}(a,0)=a\) and \(\dot X_{\rm new}(a,0)=T'(a)/m\). Recompute the Jacobian from these new paths. This step needs no reconstruction of the phase gradient. Near a focus, the inverse map used above can fail. The thesis discusses a semiclassical sum over branches there. <a href="oscillator-focus.html">Follow the oscillator through a focus</a>.</p>
+      <p>At a smooth, nodeless fixed point with compatible initial phase, transport and the quantum Hamilton–Jacobi equation recombine into Schrödinger’s equation. This consistency test leaves a numerical question. Does the sequence from a practical starting guess approach that point?</p>
+      <h2>An oscillator where the errors can be seen</h2>
+      <p>Use \(\hbar=m=\omega=1\), \(V=x^2/2\), initial amplitude proportional to \(e^{-(x-1)^2/2}\), and zero initial phase. Try translations \(X_n(a,t)=a+f_n(t)\) starting at \(f_0=0\). For the translated Gaussian, \(R''/R=(x-1-f_n)^2-1\). Its quantum force cancels the part of the oscillator force proportional to \(x\). The new acceleration is \(-(1+f_n)\). For A1 the coefficient of \(a\) in the action integral gives exactly the same update after taking its gradient.</p>
+      <div class="math-display">\[f_{n+1}(t)=-\int_0^t(t-s)[1+f_n(s)]\,ds.\]</div>
+      <p>The first three guesses for the packet center are \(1,\ 1-t^2/2,\ 1-t^2/2+t^4/24\). In general the center is the degree-\(2n\) cosine polynomial. On any fixed interval \([0,T_*]\) its error is bounded by \(T_*^{2n+2}/(2n+2)!\), by Taylor’s theorem including the zero odd coefficient. Thus convergence here is proved. At \(t=\pi\) the exact center is \(-1\), while the first update gives about \(-3.935\). Agreement near zero gives a poor impression of long-time accuracy.</p>
+      <section class="experiment" data-model="iterations" aria-label="Calculate the oscillator iteration" hidden>
+        <h3>Calculate the oscillator iteration</h3>
+        <label for="order">Iteration <output for="order">2</output></label>
+        <input id="order" type="range" min="0" max="10" step="1" value="2">
+        <label for="time">Time in units of π <output for="time">1</output></label>
+        <input id="time" type="range" min="0" max="1.25" step="0.01" value="1">
+        <canvas role="img" aria-label="Center against time in oscillator units. Solid curve gives the exact motion; dashed curve gives the selected iteration." style="width:100%;height:13rem"></canvas>
+        <p>Center against time in oscillator units. Solid curve gives the exact motion; dashed curve gives the selected iteration.</p>
+        <p role="status"></p>
+        </section>
+      <p>For a squeezed packet the width changes and the quantum force depends on position. For an interfering packet near a node, division by \(R\) is an additional problem. Those are separate tests of the two iterations. <a href="flow-equation.html">Solve for the width of a moving cloud</a> · <a href="chemical-trajectories.html">Compare the methods developed in chemical physics</a> · <a href="inverse-velocity.html">Ask how much the paths reveal about the wave</a> · <a href="spin-from-paths.html">Would either method work for spin?</a>.</p>
+      <p>Thesis source · <a href="https://jostylr.com/pdfs/thesis.pdf#page=148">James Taylor, <cite>Connections with Bohmian Mechanics</cite>, Chapter 7, §§7.1–7.3</a>.</p>
+    </article>
+    <footer><nav class="reading-path" aria-label="Related pages"><ul><li><a href="browse.html?topic=trajectory-methods">Quantum trajectory methods catalogue</a></li><li><a href="chemical-trajectories.html">Quantum trajectories in computational chemistry</a></li></ul></nav></footer>
+  </main>
+</body>
+</html>

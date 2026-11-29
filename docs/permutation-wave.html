@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Test the difference between transforming the universal wave with a configuration and holding the guiding law fixed.">
+  <title>What exactly gets permuted with the particles? · Academic Wanderings</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.19.1/dist/katex.min.css"
+    integrity="sha384-WwGtaC6ywCHxA5cstpj/3+xIZvTez8dq2IcBQaXRkenHZ7FVVq1ZROtURwfbtTlG" crossorigin="anonymous">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.19.1/dist/katex.min.js"
+    integrity="sha384-a1WQdjRj162i159OYq041X6I4K8NenkrI09LlPmiHg0YOb7CR+wJOraXwK9abpnE" crossorigin="anonymous"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.19.1/dist/contrib/auto-render.min.js"
+    integrity="sha384-bjyGPfbij8/NDKJhSGZNP/khQVgtHUE5exjm4Ydllo42FwIgYsdLO2lXGmRBf5Mz" crossorigin="anonymous"></script>
+  <script defer src="math.js"></script>
+</head>
+<body>
+  <main class="page page--article">
+    <nav class="site-header" aria-label="Site"><a class="site-title" href="index.html">Academic Wanderings</a><a href="browse.html">Browse all pages</a></nav>
+    <nav class="page-context" aria-label="Page topics"><a class="topic-label" href="identical-particles.html">Particle identity</a><a class="tag" href="browse.html?category=musings">Musings</a><a class="tag" href="browse.html?tag=identical-particles">Identical particles</a><a class="tag" href="browse.html?tag=topology">Topology</a><a class="tag" href="browse.html?tag=probability-current">Probability current</a></nav>
+    <article class="taylor-article">
+      <header><p class="eyebrow">Musings · Particle identity</p><h1>What exactly gets permuted with the particles?</h1></header>
+      <p class="lede">Exchange the labels of two particles in a calculation. Is the wave also transformed, or is the same guiding law required to work at the permuted configuration? Chapter 5 tries both readings. A classical analogy helps: swapping the labels of two initial positions and velocities exchanges data; the force law must still give the appropriately exchanged acceleration.</p>
+      <h2>A symmetry test that every wave can pass</h2>
+      <p>Let \(P(x,y)=(y,x)\) and \(\psi'(q)=\psi(P^{-1}q)\) for equal masses. By the chain rule, \(v^{\psi'}(Pq)=P v^\psi(q)\). If the Hamiltonian commutes with \(P\), the entire histories transform this way. Try a product of two Gaussian packets of different widths. Relabeling still works, although the original product is neither symmetric nor antisymmetric. Covariance of a whole family of states imposes no exchange sign on that particular state.</p>
+      <h2>Hold the wave fixed instead</h2>
+      <p>Now regard the universal wave as part of the given guiding law and demand \(v^\psi(Pq)=Pv^\psi(q)\). Scalar waves satisfying \(\psi(Pq)=e^{i\alpha}\psi(q)\) certainly do this, and applying \(P\) twice restricts a constant factor to \(+1\) or \(-1\). The converse is subtle. Take the two real Gaussians at one instant: their velocity is zero everywhere for any widths, so permutation-invariant velocity at that instant forces neither amplitude symmetry nor a constant exchange factor. A full derivation needs dynamical persistence and additional hypotheses about amplitudes, phases, nodes and admissible preparations. <a href="https://arxiv.org/abs/quant-ph/0302099">Bacciagaluppi’s pilot-wave derivation and its assumptions</a>.</p>
+      <p>The thesis suggests distinguishing the universal law from the subsystem state \(\psi_{\rm cond}(x)=\Psi(x,Y)\), obtained by fixing the actual environment \(Y\). A symmetry exchanging subsystem particles can survive that substitution. A simultaneous rotation of the entire universe need not be a symmetry of a subsystem while \(Y\) is held fixed. This makes the proposal intelligible without turning it into a spin–statistics proof. For classical particles in three or more Euclidean dimensions, additive real changes of a lifted potential under permutations must vanish because a finite group has no nonzero homomorphism to \((\mathbb R,+)\). Quantum phases can retain a sign. <a href="identical-particles.html">The published unordered-configuration approach</a>.</p>
+      <p>Thesis source · <a href="https://jostylr.com/pdfs/thesis.pdf#page=108">James Taylor, <cite>Connections with Bohmian Mechanics</cite>, §§5.7–5.8</a>.</p>
+    </article>
+    <footer><nav class="reading-path" aria-label="Related pages"><ul><li><a href="browse.html?topic=particle-identity">Particle identity catalogue</a></li><li><a href="exchange-bundle-frames.html">Does an exchange sign prevent a global frame?</a></li></ul></nav></footer>
+  </main>
+</body>
+</html>
