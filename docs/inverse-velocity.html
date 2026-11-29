@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Compare one velocity snapshot, a density measurement, and a whole velocity history under a known Hamiltonian.">
+  <title>Can velocities reveal the wave function? · Academic Wanderings</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.19.1/dist/katex.min.css"
+    integrity="sha384-WwGtaC6ywCHxA5cstpj/3+xIZvTez8dq2IcBQaXRkenHZ7FVVq1ZROtURwfbtTlG" crossorigin="anonymous">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.19.1/dist/katex.min.js"
+    integrity="sha384-a1WQdjRj162i159OYq041X6I4K8NenkrI09LlPmiHg0YOb7CR+wJOraXwK9abpnE" crossorigin="anonymous"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.19.1/dist/contrib/auto-render.min.js"
+    integrity="sha384-bjyGPfbij8/NDKJhSGZNP/khQVgtHUE5exjm4Ydllo42FwIgYsdLO2lXGmRBf5Mz" crossorigin="anonymous"></script>
+  <script defer src="math.js"></script>
+</head>
+<body>
+  <main class="page page--article">
+    <nav class="site-header" aria-label="Site"><a class="site-title" href="index.html">Academic Wanderings</a><a href="browse.html">Browse all pages</a></nav>
+    <nav class="page-context" aria-label="Page topics"><a class="topic-label" href="trajectory-iterations.html">Quantum trajectory methods</a><a class="tag" href="browse.html?category=musings">Musings</a><a class="tag" href="browse.html?tag=probability-current">Probability current</a><a class="tag" href="browse.html?tag=wave-packets">Wave packets</a></nav>
+    <article class="taylor-article">
+      <header><p class="eyebrow">Musings · Quantum trajectory methods</p><h1>Can velocities reveal the wave function?</h1></header>
+      <p class="lede">Suppose an oracle gives you the velocity at every possible position. Even this is much more information than watching one actual particle. What initial waves can you rule out?</p>
+      <h2>A snapshot and a clock</h2>
+      <p>For a nodeless scalar wave on an interval with no magnetic field, integrate \(mv=\partial_x S\). This gives the phase up to a constant. Every smooth positive normalizable amplitude multiplying that phase gives the same instantaneous velocity. If the density is supplied too, the wave on that interval is \(\sqrt{\rho}\exp(iS/\hbar)\) up to a constant phase. Across nodes there can be independent phase choices subject to regularity; around loops single-valuedness constrains the circulation.</p>
+      <p>For a full history under a <em>known</em> Hamiltonian the amplitudes must also obey Schrödinger dynamics. In the same real oscillator potential, the ground state and the first excited state both have zero velocity for all times wherever both velocities are defined. Their densities and their nodes differ. A history specified almost everywhere admits this counterexample. An oracle that also reports the exact nodal set supplies different data. Even the spin direction of a constant spinor can remain invisible to a spin-independent Hamiltonian. <a href="spin-from-paths.html">The spin version</a>.</p>
+      <h2>A possible uniqueness test</h2>
+      <p>On a common connected nodeless region with equal velocities, the actions differ only by a function of time. Subtracting the two Hamilton–Jacobi equations shows that \(\Delta R_1/R_1-\Delta R_2/R_2\) must be spatially constant there at each time. Meanwhile the ratio of their densities is transported by their common velocity. These two conditions couple the time slices. Finding another amplitude satisfying both would defeat uniqueness even with the clock running.</p>
+      <p>The thesis suggests that a generic time history might determine a normalized scalar wave up to phase. To turn that into a theorem one needs a class of Hamiltonians, a topology or measure defining “generic,” boundary conditions, and a prescription at nodes. A tractable experiment would restrict initial states to a finite set of oscillator eigenfunctions, seek equal velocity histories from different coefficient vectors, and repeat after introducing a degeneracy. A successful reconstruction for a sample would establish identifiability only for the tested data.</p>
+      <p>Thesis source · <a href="https://jostylr.com/pdfs/thesis.pdf#page=180">James Taylor, <cite>Connections with Bohmian Mechanics</cite>, Appendix E, pp. 169–170</a>.</p>
+    </article>
+    <footer><nav class="reading-path" aria-label="Related pages"><ul><li><a href="browse.html?topic=trajectory-methods">Quantum trajectory methods catalogue</a></li><li><a href="spin-from-paths.html">Could a cloud of paths carry spin?</a></li></ul></nav></footer>
+  </main>
+</body>
+</html>

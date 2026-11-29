@@ -158,3 +158,15 @@ The unordered-configuration and fermionic-bundle program is covered directly by 
 ## Publication recommendation
 
 The foundations narrative belongs on the web as an expanded historical exposition because its main ideas now have published successors. The bundle-triviality results are the one plausible journal nucleus: after a clean topological proof and a thorough literature check, they could form a short mathematical-physics note. The distinguished-particle section should remain a clearly labeled speculative web essay unless it acquires a precise model and theorem.
+
+## Two-particle triviality calculation, November 29, 2026
+
+The [global-frame article](../docs/exchange-bundle-frames.html) independently
+recovers the two-point table on printed p. 162. The relative-direction space
+is the real projective plane. The equatorial winding obstruction proves that
+a complex sign line has no nowhere-zero section. The columns of the odd
+unitary matrix \(n\cdot\sigma\) trivialize two copies without a polar coordinate
+singularity. The sign multiplicities follow by counting symmetric and
+alternating pairs. Restriction to an exchanged pair multiplies these counts
+by \(d^{N-2}\) and detects nontriviality when the resulting count is odd.
+Even parity on this test subspace does not decide the general classification.

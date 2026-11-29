@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Compute the Pauli magnetic term from a commutator and trace the same mechanism into the Dirac square.">
+  <title>Where does a magnetic field enter the square of a derivative? · Academic Wanderings</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.19.1/dist/katex.min.css"
+    integrity="sha384-WwGtaC6ywCHxA5cstpj/3+xIZvTez8dq2IcBQaXRkenHZ7FVVq1ZROtURwfbtTlG" crossorigin="anonymous">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.19.1/dist/katex.min.js"
+    integrity="sha384-a1WQdjRj162i159OYq041X6I4K8NenkrI09LlPmiHg0YOb7CR+wJOraXwK9abpnE" crossorigin="anonymous"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.19.1/dist/contrib/auto-render.min.js"
+    integrity="sha384-bjyGPfbij8/NDKJhSGZNP/khQVgtHUE5exjm4Ydllo42FwIgYsdLO2lXGmRBf5Mz" crossorigin="anonymous"></script>
+  <script defer src="math.js"></script>
+</head>
+<body>
+  <main class="page page--article">
+    <nav class="site-header" aria-label="Site"><a class="site-title" href="index.html">Academic Wanderings</a><a href="browse.html">Browse all pages</a></nav>
+    <nav class="page-context" aria-label="Page topics"><a class="topic-label" href="bohmian-manifolds.html">Quantum geometry</a><a class="tag" href="browse.html?category=explanation">Explanation</a><a class="tag" href="browse.html?tag=magnetic-fields">Magnetic fields</a><a class="tag" href="browse.html?tag=curvature">Curvature</a><a class="tag" href="browse.html?tag=spinors">Spinors</a></nav>
+    <article class="taylor-article">
+      <header><p class="eyebrow">Explanation · Quantum geometry</p><h1>Where does a magnetic field enter the square of a derivative?</h1></header>
+      <p class="lede">Give a charged wave two successive infinitesimal displacements. If reversing their order changes the phase, that change can survive in the square of a first-order spin operator. The ordinary scalar Laplacian has no Pauli matrices to retain it.</p>
+      <h2>Keep the antisymmetric part</h2>
+      <p>In flat three-space write \(\Pi_i=-i\hbar\partial_i-e A_i\) for signed charge \(e\), with \(\mathbf B=\nabla\times\mathbf A\). Then \([\Pi_i,\Pi_j]=ie\hbar\epsilon_{ijk}B_k\). Using \(\sigma_i\sigma_j=\delta_{ij}I+i\epsilon_{ijk}\sigma_k\), the symmetric product contributes the kinetic energy and the antisymmetric product selects the commutator,</p>
+      <div class="math-display">\[(\boldsymbol\sigma\cdot\boldsymbol\Pi)^2=\boldsymbol\Pi^2 I+\tfrac i2\epsilon_{ijk}\sigma_k[\Pi_i,\Pi_j]=\boldsymbol\Pi^2 I-e\hbar\,\boldsymbol\sigma\cdot\mathbf B.\]</div>
+      <p>Dividing by \(2m\) gives the minimally coupled Pauli Hamiltonian, apart from a scalar potential. For positive \(eB_z\) a spin-up state has the lower Zeeman energy; reversing the charge reverses the ordering. If \(A\) is a smooth pure gauge on a simply connected patch, the commutator vanishes there. Holonomy can still matter globally. <a href="spin.html">The motivation for a spinor</a> · <a href="topological-factors.html">Local curvature and loop phases</a>.</p>
+      <h2>The Dirac version</h2>
+      <p>Take constant gamma matrices with \(\{\gamma^\mu,\gamma^\nu\}=2g^{\mu\nu}I\) in Minkowski space and \(D_\mu=\partial_\mu-ieA_\mu/\hbar\) in this convention. Before attaching the factors \(i\hbar\) of the physical wave operator the algebra gives</p>
+      <div class="math-display">\[(\gamma^\mu D_\mu)^2=g^{\mu\nu}D_\mu D_\nu+\tfrac14[\gamma^\mu,\gamma^\nu][D_\mu,D_\nu].\]</div>
+      <p>For a flat connection the second term vanishes. For electromagnetic curvature it acts on the spinor and includes the electric as well as magnetic components. On curved spacetime gamma matrices require a compatible spin connection. Its curvature also enters the commutator; one cannot transplant the flat partial-derivative calculation unchanged. Squaring gives a necessary second-order equation for a Dirac solution. Going back requires imposing the original first-order equation and compatible initial data. <a href="dirac-equation.html">How the first-order equation arises</a>.</p>
+      <p>Thesis source · <a href="https://jostylr.com/pdfs/thesis.pdf#page=43">James Taylor, <cite>Connections with Bohmian Mechanics</cite>, §§3.6 and 3.8</a>.</p>
+    </article>
+    <footer><nav class="reading-path" aria-label="Related pages"><ul><li><a href="browse.html?topic=quantum-geometry">Quantum geometry catalogue</a></li><li><a href="equivariant-currents.html">How many currents carry the same density?</a></li></ul></nav></footer>
+  </main>
+</body>
+</html>

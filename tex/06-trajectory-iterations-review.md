@@ -52,3 +52,26 @@ Quantum hydrodynamic trajectory algorithms, derivative propagation, complex-acti
 ## Publication recommendation
 
 This could become a journal paper, but only after a ground-up mathematical and computational rebuild. The publishable object would be a precisely defined iteration plus convergence or stability analysis and reproducible benchmarks. Until then, retain it as a research web manuscript with explicit warnings that the displayed formulas have not been validated.
+
+## Web reconstruction of Chapter 7, November 29, 2026
+
+The [iterations](../docs/trajectory-iterations.html) use the action convention
+of §7.1 and the A1/A2 PDEs on printed p. 138. In both algorithms the effective
+potential is \(U=V-\hbar^2\Delta R/(2mR)\), so the action integrates kinetic
+energy minus \(U\). For the translated oscillator Gaussian, \(R''/R=(x-c)^2-1\)
+in oscillator units. Both updates on this family reduce to the same Volterra
+iteration. Starting with a stationary trial cloud gives the even Taylor
+polynomials of cosine and a uniform error bound on compact time intervals.
+This verifies that example independently of the suspect signs on pp. 139–142.
+
+The [focus example](../docs/oscillator-focus.html) fixes the branch of the
+§7.4 kernel by the short-time free limit and oscillator parity at half a
+period. It distinguishes the point-source fan from the initially parallel
+rays in the Appendix F web exploration. The [flow equation](../docs/flow-equation.html)
+uses the pullback metric instead of transcribing the expanded formula of
+§7.6. For a one-dimensional Gaussian the resulting scale equation is
+\(b''+\omega^2 b=\hbar^2/(m^2 w^4 b^3)\) for amplitude width \(w\).
+The [chemistry review](../docs/chemical-trajectories.html) distinguishes the
+history iteration from moving-grid differentiation, derivative propagation,
+and fitted quantum forces. The [spin musing](../docs/spin-from-paths.html)
+identifies the additional polarization and phase data needed for a pure spinor.
