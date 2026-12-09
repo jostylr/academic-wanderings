@@ -25,6 +25,13 @@ should be edited there rather than copied into individual `.tex` files.
 | `10-velocity-inverse-problem.tex` | Heuristic research note | `ubvel.tex` |
 | `11-bohmian-story.tex` | Web exposition | `simint.tex` lines 3--22, `bohmint.tex` from line 6 |
 
+One further manuscript is written by hand and is not produced or overwritten by
+the extraction script:
+
+| File | Intended form | Source |
+| --- | --- | --- |
+| `12-taylor-maps-between-manifolds.tex` | Mathematics paper, revised | `docs/taylor-maps.html`, the corrected working paper. `05-taylor-expansions.tex` remains the historical baseline. |
+
 The [public thesis PDF](https://jostylr.com/pdfs/thesis.pdf) is the canonical
 reference. A local checkout of the original thesis sources can live in
 `thesis/`, which is excluded from Git.

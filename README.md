@@ -69,7 +69,10 @@ subsystem-isolation limits.
   interactive examples. Each experiment keeps its formulas in a DOM-free
   calculation module and shares page plumbing through `docs/lab.mjs`.
 - [TeX drafts](tex/) contains the standalone manuscripts, editorial reviews,
-  and shared BibTeX database.
+  and shared BibTeX database. `tex/12-taylor-maps-between-manifolds.tex` is the
+  paper version of the revised Taylor working paper.
+- [Notation and conventions](docs/conventions.html) lists the signs, units, and
+  ordering choices used across the site.
 - A local reference archive, when present, lives in `thesis/`. The directory
   is excluded from Git, including its copy of `thesis.pdf`.
 
@@ -96,7 +99,8 @@ is required. Add a homepage path only when it helps a reader enter a topic;
 the catalogue is the complete listing. Keep existing URLs and fragment IDs.
 
 End each article with its dates, just before `</article>`, and update the second
-one when the content changes:
+one when the content changes. Then run `python3 tools/sync-catalogue-dates.py`,
+which copies the dates into the catalogue so it can sort by them:
 
 ```html
 <p class="page-dates">Created <time datetime="2026-11-25">November 25, 2026</time> · Last modified <time datetime="2026-12-09">December 9, 2026</time></p>
@@ -117,7 +121,9 @@ the quantum and transport experiments against independent calculations, includin
 matrix exponentials, polygon area, continuity/action residuals, circle boundary
 conditions and gauge transformations, and the sphere's metric Laplacian. The
 Taylor examples are checked against an independent great-circle logarithm and
-against geodesic shooting on the ring torus. Identity
+against geodesic shooting on the ring torus. The trajectory benchmark checks its
+grid wave against the exact Eckart transmission formula, and the ring, torus,
+spin-current, and trapped-species models each have an independent check. Identity
 tests additionally check the wave PDE, permutation covariance, continuity,
 trajectory convergence, and mixed-statistics gluing. A minimal DOM adapter checks
 the species experiment's actual IDs and handlers; it does not replace browser QA. For changed

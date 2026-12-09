@@ -11,9 +11,11 @@ const entries = [...catalogue.children].map(element => ({
   topic: element.dataset.topic,
   category: element.dataset.category,
   tags: element.dataset.tags.split(/\s+/),
+  created: element.dataset.created || "",
+  modified: element.dataset.modified || "",
   title: element.querySelector(".entry-title").textContent,
   topicLabel: element.querySelector(".entry-meta a:first-child").textContent,
-  categoryLabel: element.querySelector(".entry-meta a:last-child").textContent,
+  categoryLabel: element.querySelector(".entry-meta a:last-of-type").textContent,
   searchText: element.textContent,
 }));
 

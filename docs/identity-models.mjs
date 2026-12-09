@@ -58,3 +58,49 @@ export function traceIdentity({ displacement = 0.04, duration = 3, step = 0.005,
   }
   return frames;
 }
+
+// ---- Two channels held in a trap, so separated packets return ----
+// Coherent states of a two-dimensional oscillator with unit frequency (ℏ = 1).
+// Channel s has mass m_s and is launched from the origin with velocity u_s e_x;
+// its center is u_s sin(t) e_x and its guiding velocity is u_s cos(t) e_x everywhere.
+export function trappedChannels(massB = 4, speed = 2) {
+  return [{ mass: 1, speed }, { mass: massB, speed: -speed }];
+}
+
+export function trappedLogDensity([x, y], time, { mass, speed }) {
+  return Math.log(mass / Math.PI) - mass * ((x - speed * Math.sin(time)) ** 2 + y ** 2);
+}
+
+export function trappedState(points, time, channels = trappedChannels()) {
+  const [a, b] = channels;
+  const logAB = trappedLogDensity(points[0], time, a) + trappedLogDensity(points[1], time, b);
+  const logBA = trappedLogDensity(points[0], time, b) + trappedLogDensity(points[1], time, a);
+  const peak = Math.max(logAB, logBA);
+  const ab = Math.exp(logAB - peak), ba = Math.exp(logBA - peak);
+  const weight = ab / (ab + ba);
+  const uA = a.speed * Math.cos(time), uB = b.speed * Math.cos(time);
+  return {
+    weight, logDensity: peak + Math.log(ab + ba),
+    // Only x-components move; each point averages the two channel velocities.
+    velocities: [weight * uA + (1 - weight) * uB, weight * uB + (1 - weight) * uA],
+  };
+}
+
+export function traceTrapped(points, { channels = trappedChannels(), duration = 2 * Math.PI, steps = 2000 } = {}) {
+  const y = points.map(p => p[1]), h = duration / steps, frames = [];
+  let x = points.map(p => p[0]);
+  const at = (positions, time) => trappedState(positions.map((value, i) => [value, y[i]]), time, channels);
+  for (let k = 0; k <= steps; k++) {
+    const time = k * h, state = at(x, time);
+    frames.push({ time, x: [...x], weight: state.weight });
+    if (k === steps) break;
+    const shift = (v, s) => x.map((value, i) => value + s * v[i]);
+    const k1 = state.velocities, k2 = at(shift(k1, h / 2), time + h / 2).velocities;
+    const k3 = at(shift(k2, h / 2), time + h / 2).velocities, k4 = at(shift(k3, h), time + h).velocities;
+    x = x.map((value, i) => value + h * (k1[i] + 2 * k2[i] + 2 * k3[i] + k4[i]) / 6);
+  }
+  return frames;
+}
+
+// "A", "B", or null for the point listed first, using a 99% weight threshold.
+export const trackedRole = weight => weight >= 0.99 ? "A" : weight <= 0.01 ? "B" : null;

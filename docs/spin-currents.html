@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Follow a point of a spin-polarized Gaussian under the convective current and under the Dirac-limit current, trapped and released.">
+  <title>Two currents for one spinning Gaussian · Academic Wanderings</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.19.1/dist/katex.min.css"
+    integrity="sha384-WwGtaC6ywCHxA5cstpj/3+xIZvTez8dq2IcBQaXRkenHZ7FVVq1ZROtURwfbtTlG" crossorigin="anonymous">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.19.1/dist/katex.min.js"
+    integrity="sha384-a1WQdjRj162i159OYq041X6I4K8NenkrI09LlPmiHg0YOb7CR+wJOraXwK9abpnE" crossorigin="anonymous"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.19.1/dist/contrib/auto-render.min.js"
+    integrity="sha384-bjyGPfbij8/NDKJhSGZNP/khQVgtHUE5exjm4Ydllo42FwIgYsdLO2lXGmRBf5Mz" crossorigin="anonymous"></script>
+  <script defer src="math.js"></script>
+  <script type="module" src="spin-currents.mjs"></script>
+</head>
+<body>
+  <main class="page page--article">
+    <nav class="site-header" aria-label="Site"><a class="site-title" href="index.html">Academic Wanderings</a><a href="browse.html">Browse all pages</a></nav>
+    <nav class="page-context" aria-label="Page topics"><a class="topic-label" href="spin.html">Spin</a><a class="tag" href="browse.html?category=exploratory">Exploratory</a><a class="tag" href="browse.html?tag=spinors">Spinors</a><a class="tag" href="browse.html?tag=probability-current">Probability current</a><a class="tag" href="browse.html?tag=wave-packets">Wave packets</a></nav>
+    <article class="taylor-article">
+      <header><p class="eyebrow">Exploratory · Spin</p><h1>Two currents for one spinning Gaussian</h1></header>
+      <p class="lede">A spin-up Gaussian has a density with no preferred direction around its axis. Under one guiding current its points stand still or move straight out. Under another they circle. The density cannot tell the two apart.</p>
+      <h2>The two velocity fields</h2>
+      <p>Use \(\hbar=m=1\) and the three-dimensional Gaussian \(\pi^{-3/4}e^{-r^2/2}\) times spin up along \(z\). Held in a unit-frequency trap it is stationary. Released, each direction spreads as on the line, with \(s(t)=\sqrt{1+t^2}\) and density \(\rho\propto e^{-r^2/s^2}\). The convective velocity is the scalar one, zero in the trap and \(r\,t/s^2\) outward after release.</p>
+      <p>The Dirac-limit current adds \(\tfrac12\nabla\times(\rho\hat z)\). Since \(\nabla\rho=-2r\rho/s^2\), dividing by the density gives</p>
+      <div class="math-display">\[v_{\rm lim}=v_{\rm conv}+\frac{\hat z\times r}{s^2}.\]</div>
+      <p>In the trap this is rigid rotation about the spin axis at unit angular speed. After release the angular speed is \(1/(1+t^2)\) while the distance from the axis grows as \(s\). Integrating, the angle turned is \(\arctan t\). <a href="bohmian-derivations.html">Where the two currents come from</a> · <a href="equivariant-currents.html">Why many currents carry one density</a>.</p>
+      <section class="experiment" id="spin-current-lab" aria-label="Paths under two currents" hidden>
+        <h3>Hold the packet or let it go</h3>
+        <label for="current-released"><input id="current-released" type="checkbox" style="display:inline;width:auto;margin:0 0.4rem 0 0"> Release the packet from the trap</label>
+        <label for="current-time">Time <output for="current-time">2.00</output></label>
+        <input id="current-time" type="range" min="0" max="8" step="0.05" value="2">
+        <label for="current-radius">Starting distance from the spin axis <output for="current-radius">1.00</output></label>
+        <input id="current-radius" type="range" min="0.2" max="2" step="0.1" value="1">
+        <canvas role="img" aria-label="Paths in the plane perpendicular to the spin axis. The dashed path follows the convective current and the solid path follows the Dirac-limit current." style="width:100%;height:18rem"></canvas>
+        <p>The plane perpendicular to the spin axis, seen from above. Dashed: convective path. Solid: Dirac-limit path. The thin circle has radius \(s(t)\), the factor by which the packet has spread.</p>
+        <p role="status" aria-live="polite"></p>
+      </section>
+      <h2>A quarter turn and no more</h2>
+      <p>In the trap the Dirac-limit point circles forever, once every \(2\pi\), and the convective point never moves. Both leave the stationary density alone. Release the packet and both points move outward by the same factor \(s\). The Dirac-limit point also turns, quickly at first and then ever more slowly. Its total turn approaches \(\pi/2\) and never exceeds it: the path is a straight line in the plane, offset from the axis. A point starting at \((1,0)\) is at \((1,t)\) at time \(t\), moving at unit speed along the line \(x=1\).</p>
+      <p>That last statement is worth checking, since it is so simple. The outward velocity at \((1,t)\) is \((1,t)\,t/s^2\) and the rotational part is \((-t,1)/s^2\). Their sum is \((0,1)\). So under the Dirac-limit current each released point moves uniformly along a straight line at the speed its rotation had in the trap, while under the convective current each moves radially and its speed approaches its initial distance from the center. The two ensembles have the same density at every time.</p>
+      <p>Position measurements at one time cannot separate the two laws. Which one belongs to a model has to be argued on other grounds, such as the relativistic limit that motivates the spin term. The example uses a constant spin direction. A spin texture that varies in space changes the convective velocity itself; see <a href="spin-from-paths.html">the discussion of spin carried by paths</a>.</p>
+      <p>Thesis source · <a href="https://jostylr.com/pdfs/thesis.pdf#page=49">James Taylor, <cite>Connections with Bohmian Mechanics</cite>, §3.7.1</a>.</p>
+      <p class="page-dates">Created <time datetime="2026-12-09">December 9, 2026</time> · Last modified <time datetime="2026-12-09">December 9, 2026</time></p>
+    </article>
+    <footer><nav class="reading-path" aria-label="Related pages"><ul><li><a href="spin-introduction.html">Spin: two amplitudes and a tilted magnet</a></li><li><a href="spin.html">Why let a wave function carry spin?</a></li><li><a href="bohmian-trajectories.html">Following a Gaussian through five derivations</a></li></ul></nav></footer>
+  </main>
+</body>
+</html>

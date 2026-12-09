@@ -28,7 +28,10 @@ them. Preserve unrelated working-tree changes.
 | `docs/*-models.mjs`, `docs/*-methods.mjs`, `docs/collision-model.mjs`, `docs/conversion-model.mjs` | Pure calculation modules with no DOM access; these are what the tests import. |
 | other `docs/*.mjs`, `docs/math.js` | Page scripts for one experiment or the catalogue; they import a calculation module and `lab.mjs`. |
 | `tests/*.test.mjs`, `tools/check-site.py` | Dependency-free quantum/catalogue tests and static site checks. |
+| `tools/sync-catalogue-dates.py` | Copies each article's dates into its catalogue entry; run it after adding a page or changing a date. |
+| `docs/conventions.html` | Site-wide notation and sign conventions, each linked to the pages that use it. Update it when a page introduces or changes a convention. |
 | `tex/01-*.tex` through `tex/11-*.tex` | Standalone working manuscripts with their own preambles. |
+| `tex/12-taylor-maps-between-manifolds.tex` | Hand-written paper version of the revised `docs/taylor-maps.html`; not touched by the extractor. Keep it in step with the web paper when either changes. |
 | `tex/*-review.md` | Editorial and mathematical triage, known defects, literature leads, and revision findings. |
 | `tex/references.bib` | Shared bibliography for all manuscripts. |
 | `tex/README.md` | Manuscript titles, intended forms, original source mapping, and build commands. |
@@ -198,7 +201,8 @@ do not establish a uniform convention by themselves.
 - Each article ends with a `page-dates` line holding two `<time datetime>`
   values, created and last modified. The created date is fixed. Update the
   last-modified date when the article's content changes; leave it alone for
-  site-wide mechanical edits. `tools/check-site.py` checks the format and order.
+  site-wide mechanical edits. `tools/check-site.py` checks the format and order,
+  and that the catalogue entry carries the same dates.
 - RatMath is an optional direction for interactive examples, linked at
   <https://calc.ratmath.com/>; the current experiments are plain browser
   JavaScript, with no installed RatMath dependency. Do not introduce a framework,

@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="The signs, units, and ordering conventions used across Academic Wanderings, with links to the pages that rely on each.">
+  <title>Notation and conventions · Academic Wanderings</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.19.1/dist/katex.min.css"
+    integrity="sha384-WwGtaC6ywCHxA5cstpj/3+xIZvTez8dq2IcBQaXRkenHZ7FVVq1ZROtURwfbtTlG" crossorigin="anonymous">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.19.1/dist/katex.min.js"
+    integrity="sha384-a1WQdjRj162i159OYq041X6I4K8NenkrI09LlPmiHg0YOb7CR+wJOraXwK9abpnE" crossorigin="anonymous"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.19.1/dist/contrib/auto-render.min.js"
+    integrity="sha384-bjyGPfbij8/NDKJhSGZNP/khQVgtHUE5exjm4Ydllo42FwIgYsdLO2lXGmRBf5Mz" crossorigin="anonymous"></script>
+  <script defer src="math.js"></script>
+</head>
+<body>
+  <main class="page page--article">
+    <nav class="site-header" aria-label="Site"><a class="site-title" href="index.html">Academic Wanderings</a><a href="browse.html">Browse all pages</a></nav>
+    <nav class="page-context" aria-label="Page topics"><a class="topic-label" href="bohmian-mechanics.html">Bohmian mechanics</a><a class="tag" href="browse.html?category=introductory">Introductory</a><a class="tag" href="browse.html?tag=quantum-mechanics">Quantum mechanics</a><a class="tag" href="browse.html?tag=connections">Connections</a><a class="tag" href="browse.html?tag=curvature">Curvature</a><a class="tag" href="browse.html?tag=spinors">Spinors</a></nav>
+    <article class="taylor-article">
+      <header><p class="eyebrow">Introductory · Bohmian mechanics</p><h1>Notation and conventions</h1></header>
+      <p class="lede">Several formulas on this site change sign or lose a factor under a different convention. This page collects the choices in one place. Each entry lists the pages that depend on it, so a formula met elsewhere can be traced back here.</p>
+      <p>When a page departs from an entry below, it says so in its own text, and the page takes precedence for its own calculation.</p>
+      <h2 id="configurations">Configurations, waves, and currents</h2>
+      <ul>
+        <li>\(q\) is a possible configuration and \(Q(t)\) the actual one. For several particles, \(\nabla_k\) and \(m_k\) refer to particle \(k\).</li>
+        <li>A scalar wave is written \(\psi=R\,e^{iS/\hbar}\) where it is nonzero, with \(R&gt;0\). The density is \(\rho=|\psi|^2\).</li>
+        <li>Without a magnetic field, \(j_k=(\hbar/m_k)\operatorname{Im}(\bar\psi\nabla_k\psi)\) and \(v_k=j_k/\rho=\nabla_kS/m_k\) where \(\rho&gt;0\). The quantum potential is \(U=-(\hbar^2/2m)\Delta R/R\).</li>
+        <li>The Laplacian carries the sign for which \(\Delta e^{ikx}=-|k|^2e^{ikx}\), on manifolds and bundles as well.</li>
+      </ul>
+      <p class="used-on"><strong>Used on:</strong> <a href="bohmian-mechanics.html">The guiding equation</a> · <a href="bohmian-derivations.html">Five routes</a> · <a href="bohmian-trajectories.html">Gaussian examples</a> · <a href="bohmian-manifolds.html">Manifolds</a> · <a href="measurement-records.html">Measurement records</a> · <a href="global-paths.html">Global existence</a></p>
+      <h2 id="units">Units on worked-example pages</h2>
+      <table>
+        <caption>Each example states its units; these are the recurring choices</caption>
+        <thead><tr><th scope="col">Choice</th><th scope="col">Consequence</th><th scope="col">Pages</th></tr></thead>
+        <tbody>
+          <tr><td>\(\hbar=m=1\), and \(\omega=1\) for oscillators</td><td>Ground state \(\pi^{-1/4}e^{-x^2/2}\); free width \(\sqrt{1+t^2}\)</td><td><a href="bohmian-trajectories.html">Gaussian examples</a>, <a href="trajectory-iterations.html">iterations</a>, <a href="trajectory-benchmark.html">benchmark</a>, <a href="spin-from-paths.html">spin from paths</a>, <a href="spin-currents.html">two spin currents</a>, <a href="jacobians-characteristics.html">transport</a></td></tr>
+          <tr><td>\(\hbar^2/(2m)=1\)</td><td>\(E=k^2\); a delta of strength \(\lambda\) makes \(u'\) jump by \(\lambda u\)</td><td><a href="virtual-boundaries.html">virtual boundaries</a>, <a href="ring-scatterer.html">ring scatterer</a></td></tr>
+          <tr><td>\(\hbar=M=1\) on a circle of radius \(R\)</td><td>\(E=(n+\alpha)^2/(2R^2)\), measure \(R\,d\theta\)</td><td><a href="holonomy-exploration.html">one circle, three descriptions</a></td></tr>
+          <tr><td>\(E_R=\hbar^2/(2\mu R^2)\) as energy unit</td><td>Reduced radial equation with kinetic term \(-d^2/ds^2\)</td><td><a href="fermion-collisions.html">fermion collisions</a></td></tr>
+          <tr><td>Energies in units of \(mc^2\) for the Dirac spinor factors</td><td>\(\varepsilon=\sqrt{1+\kappa^2}\), \(\kappa=p_z/(mc)\)</td><td><a href="dirac-exploration.html">Dirac exploration</a></td></tr>
+        </tbody>
+      </table>
+      <h2 id="charge">Charge and electromagnetic coupling</h2>
+      <ul>
+        <li>\(e\) is the signed charge, negative for an electron. SI minimal coupling is \(\boldsymbol\pi=-i\hbar\nabla-e\mathbf A\), with \(\mathbf B=\nabla\times\mathbf A\).</li>
+        <li>On space the covariant derivative is \(D=d-ie\mathbf A/\hbar\), so the mechanical phase gradient is \(dS-e\mathbf A\).</li>
+        <li>On spacetime with signature \((+,-,-,-)\) and \(A_\mu=(\phi/c,-\mathbf A)\), the same choice reads \(D_\mu=\partial_\mu+ieA_\mu/\hbar\). Its time component gives the potential energy \(+e\phi\).</li>
+        <li>The Pauli term is \(-(e\hbar/2m)\,\boldsymbol\sigma\cdot\mathbf B\), from \((\boldsymbol\sigma\cdot\boldsymbol\pi)^2=\boldsymbol\pi^2-e\hbar\,\boldsymbol\sigma\cdot\mathbf B\).</li>
+      </ul>
+      <p class="used-on"><strong>Used on:</strong> <a href="spin.html">Why let a wave carry spin?</a> · <a href="squaring-spin.html">Squaring a derivative</a> · <a href="bohmian-bundles.html">Vector bundles</a> · <a href="topological-factors.html">Topological factors</a> · <a href="fermion-collisions.html">Fermion collisions</a></p>
+      <h2 id="spinors">Spinors and their currents</h2>
+      <ul>
+        <li>\(\psi^\dagger\) is the conjugate transpose, and products such as \(\psi^\dagger\nabla\psi\) sum over spin components. The spin operators are \(S_i=\hbar\sigma_i/2\).</li>
+        <li>Rotations are active: turning a state through \(\alpha\) about the unit vector \(n\) applies \(U_n(\alpha)=\exp(-i\alpha\,n\cdot\boldsymbol\sigma/2)\). A change of basis uses the inverse.</li>
+        <li>The convective Pauli current is \(j_{\rm conv}=(\hbar/m)\operatorname{Im}(\psi^\dagger\nabla\psi)\). The Dirac-limit current is \(j_{\rm conv}+(\hbar/2m)\nabla\times(\psi^\dagger\boldsymbol\sigma\psi)\). A page that divides a current by the density says which one it means.</li>
+      </ul>
+      <p class="used-on"><strong>Used on:</strong> <a href="spin-introduction.html">Two amplitudes</a> · <a href="spin.html">Why let a wave carry spin?</a> · <a href="spin-exploration.html">Turn the spinor</a> · <a href="bohmian-derivations.html">Five routes</a> · <a href="equivariant-currents.html">Equivariant currents</a> · <a href="spin-currents.html">Two spin currents</a> · <a href="spin-from-paths.html">Spin from paths</a></p>
+      <h2 id="dirac">Dirac matrices and the spacetime current</h2>
+      <ul>
+        <li>\(x^0=ct\) and \(\eta=\operatorname{diag}(1,-1,-1,-1)\). The Clifford relation is \(\gamma^\mu\gamma^\nu+\gamma^\nu\gamma^\mu=2\eta^{\mu\nu}I\), with \(\gamma^0\) Hermitian and \(\gamma^i\) anti-Hermitian.</li>
+        <li>\(\bar\psi=\psi^\dagger\gamma^0\) is the Dirac adjoint. On Dirac pages a bar never means componentwise conjugation.</li>
+        <li>\(J^\mu=c\,\bar\psi\gamma^\mu\psi\), so \(\rho=\psi^\dagger\psi\) and \(j_i=c\,\psi^\dagger\alpha_i\psi\) with \(\alpha_i=\gamma^0\gamma^i\). The free equation is \((i\hbar c\,\gamma^\mu\partial_\mu-mc^2)\psi=0\) and \(\Box=c^{-2}\partial_t^2-\nabla^2\).</li>
+      </ul>
+      <p class="used-on"><strong>Used on:</strong> <a href="dirac-introduction.html">A first look</a> · <a href="dirac-equation.html">From a local current</a> · <a href="dirac-exploration.html">Read a velocity</a> · <a href="many-time-guidance.html">Many-time guidance</a> · <a href="squaring-spin.html">Squaring a derivative</a></p>
+      <h2 id="bundles">Hermitian bundles</h2>
+      <ul>
+        <li>The Hermitian product \(h\) is conjugate-linear in its first slot and linear in its second. The connection preserves it, and in a unitary frame \(D_i=\partial_i+A_i\) with \(A_i\) anti-Hermitian.</li>
+        <li>The second covariant derivative puts the newest direction last: \((\nabla^2\psi)(X,Y)=\nabla_Y\nabla_X\psi-\nabla_{\nabla_YX}\psi\). The connection Laplacian is its metric trace.</li>
+        <li>The current is fixed by \(g(j,X)=(\hbar/M)\operatorname{Im}h(\psi,\nabla_X\psi)\). Under \(\psi'=U\psi\) the connection matrices change to \(A'=UAU^{-1}-(dU)U^{-1}\).</li>
+      </ul>
+      <p class="used-on"><strong>Used on:</strong> <a href="bohmian-bundles.html">Vector bundles</a> · <a href="species-bundles.html">Species and characters</a> · <a href="quantum-manifolds-review.html">Quantum mechanics on manifolds</a> · <a href="exchange-bundle-frames.html">Exchange signs and frames</a></p>
+      <h2 id="holonomy">Twists and holonomy</h2>
+      <ul>
+        <li>A sector on the circle is labelled by \(\alpha\) modulo one. The lifted wave obeys \(\widehat\psi(\theta+2\pi)=\gamma\,\widehat\psi(\theta)\) with \(\gamma=e^{2\pi i\alpha}\).</li>
+        <li>The periodic description uses \(D_\theta=\partial_\theta+i\alpha\). Parallel transport for this connection has holonomy \(\gamma^{-1}\): the cover multiplier and the transport holonomy are inverse.</li>
+        <li>For a flux \(\Phi\) and the coupling above, \(\alpha=-e\Phi/(2\pi\hbar)\) and \(\gamma=e^{-ie\Phi/\hbar}\).</li>
+        <li>An exchange character assigns \(e^{i\alpha}\) to the counterclockwise generator; this \(\alpha\) is an angle and is a different symbol from the sector label.</li>
+      </ul>
+      <p class="used-on"><strong>Used on:</strong> <a href="topological-factors.html">Topological factors</a> · <a href="holonomy-exploration.html">One circle, three descriptions</a> · <a href="driven-circle.html">A driven circle</a> · <a href="ring-scatterer.html">Ring scatterer</a> · <a href="virtual-boundaries.html">Virtual boundaries</a> · <a href="exchange-sectors.html">Exchange sectors</a></p>
+      <h2 id="geometry">Curvature, torsion, and derivatives of maps</h2>
+      <ul>
+        <li>\(R(X,Y)Z=[\nabla_X,\nabla_Y]Z-\nabla_{[X,Y]}Z\) and \(\mathcal T(X,Y)=\nabla_XY-\nabla_YX-[X,Y]\). With this sign a surface has \(R(a,b)a=K(\langle a,b\rangle a-|a|^2b)\).</li>
+        <li>Connection coefficients are \(\nabla_{\partial_i}\partial_j=\Gamma^k_{ij}\partial_k\), with the differentiating direction first.</li>
+        <li>For a map \(f\), \(C_1=df\) and \(C_{k+1}=\nabla C_k\), newest direction last: \(C_2(X,Y)=\nabla^f_Y(df(X))-df(\nabla_YX)\). Slots and partition blocks stay ordered until a symmetrization is stated, and \(\operatorname{Sym}\) averages over permutations.</li>
+        <li>\(T_k=D^k(\log_q\circ f\circ\exp_p)(0)\) is the jet in exponential coordinates. A plain \(\mathcal T\) is torsion. Differences such as \(C_4-T_4=R(a,b)a\) are differences of derivatives; polynomial coefficients carry \(1/k!\).</li>
+      </ul>
+      <p class="used-on"><strong>Used on:</strong> <a href="connections.html">Connections</a> · <a href="taylor-maps.html">Taylor expansions of maps</a> · <a href="sphere-latitude.html">Sphere latitude</a> · <a href="ring-torus.html">Ring torus</a> · <a href="flat-targets.html">Flat targets</a> · <a href="geometric-potential.html">Geometric potential</a></p>
+      <h2 id="transport">Jacobians and transport</h2>
+      <ul>
+        <li>Vectors are columns, and the map applied first stands on the right: \(D(g\circ f)_x=Dg_{f(x)}Df_x\).</li>
+        <li>A flow is labelled by its starting point, \(Q(a,0)=a\) or \(X(a,0)=a\). Its Jacobian is \(J=\det D_aQ\), and mass conservation reads \(\rho(Q(a,t),t)\,J(a,t)=\rho_0(a)\).</li>
+        <li>The adjugate is the transpose of the cofactor matrix. A dagger is reserved for the conjugate transpose.</li>
+      </ul>
+      <p class="used-on"><strong>Used on:</strong> <a href="determinants-trace.html">Determinants and trace</a> · <a href="jacobians-characteristics.html">Jacobians and characteristics</a> · <a href="jacobian-exploration.html">Stretch and shear</a> · <a href="flow-equation.html">The flow equation</a> · <a href="trajectory-iterations.html">Trajectory iterations</a></p>
+      <h2 id="identity">Unordered configurations</h2>
+      <ul>
+        <li>The actual configuration of identical points is an unordered set. Numbering the points is bookkeeping, and a formula must be unchanged when the names are exchanged.</li>
+        <li>For two channels with densities \(a,b\), the assignment weight is \(w=a(x)b(y)/[a(x)b(y)+b(x)a(y)]\), and \(D=a(x)b(y)+b(x)a(y)\) is a density on the unordered space. No extra \(1/N!\) is used.</li>
+        <li>A character is a one-dimensional unitary representation of a fundamental group. A species character, meaning a mass or a response, is a different thing and is called a channel where confusion could arise.</li>
+      </ul>
+      <p class="used-on"><strong>Used on:</strong> <a href="identical-particles.html">Identity and emergence</a> · <a href="species-bundles.html">Species and characters</a> · <a href="species-exploration.html">Jiggle two points</a> · <a href="species-recombination.html">Recombination</a> · <a href="tensor-contractions.html">Tensor contractions</a></p>
+      <p class="page-dates">Created <time datetime="2026-12-09">December 9, 2026</time> · Last modified <time datetime="2026-12-09">December 9, 2026</time></p>
+    </article>
+    <footer><nav class="reading-path" aria-label="Related pages"><ul><li><a href="index.html#topics">Topic paths</a></li><li><a href="bohmian-mechanics.html">How the wave function guides particles</a></li><li><a href="browse.html">Browse all pages</a></li></ul></nav></footer>
+  </main>
+</body>
+</html>

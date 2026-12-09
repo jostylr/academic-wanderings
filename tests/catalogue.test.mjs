@@ -6,11 +6,11 @@ import { filterAndSort, readFilters, filterQuery } from "../docs/catalogue-model
 // Exercise the actual static catalogue rather than a separately maintained fixture.
 const html = readFileSync(new URL("../docs/browse.html", import.meta.url), "utf8");
 const plain = value => value.replace(/<[^>]*>/g, " ").replace(/&amp;/g, "&").replace(/\s+/g, " ").trim();
-const entries = [...html.matchAll(/<li class="catalogue-entry" data-topic="([^"]+)" data-category="([^"]+)" data-tags="([^"]+)">([\s\S]*?)<\/li>/g)]
-  .map(([, topic, category, tags, body]) => {
+const entries = [...html.matchAll(/<li class="catalogue-entry" data-topic="([^"]+)" data-category="([^"]+)" data-tags="([^"]+)"(?: data-created="([^"]+)" data-modified="([^"]+)")?>([\s\S]*?)<\/li>/g)]
+  .map(([, topic, category, tags, created = "", modified = "", body]) => {
     const meta = body.match(/<p class="entry-meta">([\s\S]*?)<\/p>/)[1];
     const metaLinks = [...meta.matchAll(/<a [^>]*>([^<]+)<\/a>/g)].map(match => match[1]);
-    return { topic, category, tags: tags.split(" "), title: plain(body.match(/class="entry-title"[^>]*>([^<]+)</)[1]),
+    return { topic, category, created, modified, tags: tags.split(" "), title: plain(body.match(/class="entry-title"[^>]*>([^<]+)</)[1]),
       topicLabel: metaLinks[0], categoryLabel: metaLinks[1], searchText: plain(body) };
   });
 
@@ -75,6 +75,23 @@ test("sort modes order labels and titles without changing the original catalogue
     }
   }
   assert.deepEqual(entries, original);
+});
+
+test("date sorts put the newest pages first and undated entries last", () => {
+  assert.ok(entries.length >= 55);
+  for (const field of ["modified", "created"]) {
+    const result = filterAndSort(entries, { sort: field });
+    assert.equal(result.length, entries.length);
+    const dated = result.filter(entry => entry[field]);
+    assert.ok(dated.length >= 54);
+    assert.deepEqual(result.slice(0, dated.length), dated);
+    for (let i = 1; i < dated.length; i++) {
+      assert.ok(dated[i - 1][field] >= dated[i][field]);
+      if (dated[i - 1][field] === dated[i][field]) assert.ok(dated[i - 1].title.localeCompare(dated[i].title, "en", { sensitivity: "base", numeric: true }) <= 0);
+    }
+    assert.match(dated[0][field], /^\d{4}-\d{2}-\d{2}$/);
+  }
+  assert.equal(readFilters("sort=modified", { topic: [""], category: [""], tag: [""], sort: ["topic", "modified"] }).sort, "modified");
 });
 
 test("filter URLs round-trip and invalid select values have safe defaults", () => {

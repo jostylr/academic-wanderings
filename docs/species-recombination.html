@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Hold two wave channels in a trap so that separated packets return, and watch which outgoing role each point takes the second time.">
+  <title>Bring the separated packets back together · Academic Wanderings</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.19.1/dist/katex.min.css"
+    integrity="sha384-WwGtaC6ywCHxA5cstpj/3+xIZvTez8dq2IcBQaXRkenHZ7FVVq1ZROtURwfbtTlG" crossorigin="anonymous">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.19.1/dist/katex.min.js"
+    integrity="sha384-a1WQdjRj162i159OYq041X6I4K8NenkrI09LlPmiHg0YOb7CR+wJOraXwK9abpnE" crossorigin="anonymous"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.19.1/dist/contrib/auto-render.min.js"
+    integrity="sha384-bjyGPfbij8/NDKJhSGZNP/khQVgtHUE5exjm4Ydllo42FwIgYsdLO2lXGmRBf5Mz" crossorigin="anonymous"></script>
+  <script defer src="math.js"></script>
+  <script type="module" src="species-recombination.mjs"></script>
+</head>
+<body>
+  <main class="page page--article">
+    <nav class="site-header" aria-label="Site"><a class="site-title" href="index.html">Academic Wanderings</a><a href="browse.html">Browse all pages</a></nav>
+    <nav class="page-context" aria-label="Page topics"><a class="topic-label" href="identical-particles.html">Particle identity</a><a class="tag" href="browse.html?category=exploratory">Exploratory</a><a class="tag" href="browse.html?tag=identical-particles">Identical particles</a><a class="tag" href="browse.html?tag=species">Species</a><a class="tag" href="browse.html?tag=wave-packets">Wave packets</a></nav>
+    <article class="taylor-article">
+      <header><p class="eyebrow">Exploratory · Particle identity</p><h1>Bring the separated packets back together</h1></header>
+      <p class="lede">Two packets separate and each point settles into one of them. The earlier experiment stops there. If the packets come back and overlap again, does a point that travelled with the A packet leave with it a second time?</p>
+      <p>This continues <a href="species-exploration.html">the two-point experiment</a>, using <a href="identical-particles.html">the two-assignment guiding law</a>. Here the channels sit in a trap, so separation is followed by an exact return.</p>
+      <h2>Two coherent packets in a trap</h2>
+      <p>Use \(\hbar=1\) and a two-dimensional oscillator of unit frequency for each channel. Channel A has mass \(1\) and is launched from the origin with velocity \((2,0)\); channel B has mass \(m_B\) and velocity \((-2,0)\). Each is a coherent state. Its density is a Gaussian of fixed variance \(1/(2m_s)\) per axis, centered at \(\pm2\sin t\) on the horizontal axis, and its guiding velocity is the same everywhere, \(u_s(t)=\pm2\cos t\).</p>
+      <p>For points at \(x\) and \(y\), write \(a,b\) for the two densities and \(w=a(x)b(y)/[a(x)b(y)+b(x)a(y)]\). The law is</p>
+      <div class="math-display">\[\dot x=w\,u_A+(1-w)\,u_B,\qquad \dot y=w\,u_B+(1-w)\,u_A .\]</div>
+      <p>Only the horizontal coordinates move. The packets coincide at \(t=0\), are furthest apart at \(t=\pi/2\), coincide again at \(t=\pi\) while moving the opposite way, and separate to the other sides by \(t=3\pi/2\).</p>
+      <section class="experiment" id="recombination-lab" aria-label="Follow two points through separation and recombination" hidden>
+        <h3>Separate, recombine, separate again</h3>
+        <label for="recombine-jiggle">Initial horizontal displacement of the tracked point <output for="recombine-jiggle">0.04</output></label>
+        <input id="recombine-jiggle" type="range" min="-0.4" max="0.4" step="0.02" value="0.04">
+        <label for="recombine-mass">Mass of channel B</label>
+        <select id="recombine-mass"><option value="1">1, equal to A</option><option value="4" selected>4</option></select>
+        <label for="recombine-time">Time <output for="recombine-time">6.28</output></label>
+        <input id="recombine-time" type="range" min="0" max="6.28" step="0.02" value="6.28">
+        <canvas role="img" aria-label="Horizontal position against time over one trap period. Dashed curves are the two packet centers and solid curves are the two points." style="width:100%;height:16rem"></canvas>
+        <p>Horizontal position against time. Dashed: packet centers, A in the link color. Solid: the tracked point in the link color and the other point in the text color. The tracked point starts at height \(-0.45\) and the other at \(+0.45\).</p>
+        <p role="status" aria-live="polite"></p>
+      </section>
+      <h2>The points bounce while the packets pass through</h2>
+      <p>With displacement \(+0.04\) the tracked point leaves to the right with A. At half a period it is back at \(0.04\). Then it leaves to the right again, although A is now moving left. It has changed role and travels with B. The packet centers cross on the plot and the two paths do not.</p>
+      <p>The return is exact. The densities are the same at \(\pi/2+s\) and \(\pi/2-s\) while both channel velocities change sign, so the velocity field is odd about the quarter period. Every configuration retraces its path and \(Q(\pi)=Q(0)\). The second half period is the mirror image of the first: reflecting space maps one onto the other. So the role a configuration \(q\) takes in the second separation is the role its mirror image \(-q\) would take in the first.</p>
+      <p>For equal masses the two densities are mirror images of each other, and the role in the first separation is odd under reflection. Every configuration with a definite role therefore swaps. With \(m_B=4\) the B packet is half as wide and the oddness is lost. Sampling \(10^4\) initial configurations from the equilibrium density gives a swap in about 60% of them, and no swap in about 40%; for \(m_B=2\) the swap fraction is about 78%. These are Monte Carlo estimates with statistical error near half a percentage point.</p>
+      <p>Counts are untouched. Before and after, there is one A-like and one B-like point, and a detector that sorts by channel reports the same thing in every run. What is not stable is the assignment of a role to a worldline across an overlap. A species name describes a separated packet and the point inside it. It does not follow that point through a region where the packets coincide. The sideways jiggle that decided the first role decides the second by the mirror rule.</p>
+      <p>The trap makes the recombination perfect. An interaction between the channels, or an environment that records the first separation, would break the retracing symmetry and could change these fractions. A third point brings in six assignments instead of two. <a href="species-conversion.html">How long a species lasts</a> · <a href="species-bundles.html">Bundles and exchange characters</a>.</p>
+      <p>Thesis source · <a href="https://jostylr.com/pdfs/thesis.pdf#page=112">James Taylor, <cite>Connections with Bohmian Mechanics</cite>, §5.9</a>. The related published formulation is Goldstein, Taylor, Tumulka, and Zanghì, <a href="https://arxiv.org/abs/quant-ph/0405039">Are All Particles Identical?</a>, §3. The trapped example and its numbers are an independent worked example.</p>
+      <p class="page-dates">Created <time datetime="2026-12-09">December 9, 2026</time> · Last modified <time datetime="2026-12-09">December 9, 2026</time></p>
+    </article>
+    <footer><nav class="reading-path" aria-label="Related pages"><ul><li><a href="identical-particles.html">Identity and emergence</a></li><li><a href="species-exploration.html">Jiggle two points</a></li><li><a href="species-conversion.html">Explore species conversion</a></li></ul></nav></footer>
+  </main>
+</body>
+</html>

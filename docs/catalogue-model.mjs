@@ -10,9 +10,12 @@ export function filterAndSort(entries, filters) {
     (!filters.tag || entry.tags.includes(filters.tag)) &&
     words.every(word => normalize(entry.searchText).includes(word)));
   const sort = filters.sort || "topic";
+  // ISO dates compare as text; newest first, and undated entries go last.
+  const newest = field => (a, b) => (b[field] || "").localeCompare(a[field] || "");
   return matching.sort((a, b) => {
     const group = sort === "topic" ? collator.compare(a.topicLabel, b.topicLabel)
-      : sort === "category" ? collator.compare(a.categoryLabel, b.categoryLabel) : 0;
+      : sort === "category" ? collator.compare(a.categoryLabel, b.categoryLabel)
+        : sort === "modified" || sort === "created" ? newest(sort)(a, b) : 0;
     return group || collator.compare(a.title, b.title);
   });
 }
