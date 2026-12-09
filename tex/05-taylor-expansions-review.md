@@ -79,3 +79,14 @@ Faà di Bruno partition formulas, jets, covariant Taylor series, normal coordina
 ## Publication recommendation
 
 Do not reduce this immediately to a web-only note: it is one of the few drafts with plausible original mathematical content. First perform a novelty and proof audit. If “covariant normality” yields a genuinely invariant characterization not present in the jet/exponential-map literature, extract a focused journal paper. Otherwise, reshape it into a careful expository monograph chapter on covariant Faà di Bruno formulas and exponential-coordinate Taylor series.
+
+## Revised manuscript (2026-12-09)
+
+A paper version of the corrected web working paper now exists as
+`12-taylor-maps-between-manifolds.tex`. It states the results of
+`docs/taylor-maps.html` as numbered theorems with proofs, adds an introduction
+and a list of changes from the dissertation, and cites the comparison
+literature through `references.bib`. This file, `05-taylor-expansions.tex`,
+is unchanged and remains the historical baseline. The Gavrilov 2006 entry in
+the bibliography has author, title, and year only; its journal details were
+not verified.

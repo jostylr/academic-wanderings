@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Solve a ring with a twist and a delta scatterer exactly and watch the spectrum lose its dependence on the twist.">
+  <title>A scatterer on a twisted ring · Academic Wanderings</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.19.1/dist/katex.min.css"
+    integrity="sha384-WwGtaC6ywCHxA5cstpj/3+xIZvTez8dq2IcBQaXRkenHZ7FVVq1ZROtURwfbtTlG" crossorigin="anonymous">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.19.1/dist/katex.min.js"
+    integrity="sha384-a1WQdjRj162i159OYq041X6I4K8NenkrI09LlPmiHg0YOb7CR+wJOraXwK9abpnE" crossorigin="anonymous"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.19.1/dist/contrib/auto-render.min.js"
+    integrity="sha384-bjyGPfbij8/NDKJhSGZNP/khQVgtHUE5exjm4Ydllo42FwIgYsdLO2lXGmRBf5Mz" crossorigin="anonymous"></script>
+  <script defer src="math.js"></script>
+  <script type="module" src="ring-scatterer.mjs"></script>
+</head>
+<body>
+  <main class="page page--article">
+    <nav class="site-header" aria-label="Site"><a class="site-title" href="index.html">Academic Wanderings</a><a href="browse.html">Browse all pages</a></nav>
+    <nav class="page-context" aria-label="Page topics"><a class="topic-label" href="bohmian-manifolds.html">Quantum geometry</a><a class="tag" href="browse.html?category=exploratory">Exploratory</a><a class="tag" href="browse.html?tag=operator-domains">Operator domains</a><a class="tag" href="browse.html?tag=holonomy">Holonomy</a><a class="tag" href="browse.html?tag=topology">Topology</a><a class="tag" href="browse.html?tag=scattering">Scattering</a></nav>
+    <article class="taylor-article">
+      <header><p class="eyebrow">Exploratory · Quantum geometry</p><h1>A scatterer on a twisted ring</h1></header>
+      <p class="lede">A coordinate seam on a ring can be moved without changing anything. A scatterer cannot. One exact formula shows the difference, and shows how a strong scatterer makes the ring forget its twist.</p>
+      <h2>One condition for all the levels</h2>
+      <p>Take a ring of circumference \(2\pi\) in units \(\hbar^2/(2m)=1\), so a level with wave number \(k\) has energy \(E=k^2\). Give the wave the twist \(e^{2\pi i\alpha}\) once around, and put a delta potential of strength \(\lambda\) at one point. Away from that point the wave is \(Ae^{ikx}+Be^{-ikx}\). At the point it is continuous and its derivative jumps by \(\lambda\) times its value. Following the pair \((u,u')\) once around the ring and demanding the twist gives</p>
+      <div class="math-display">\[\cos(2\pi\alpha)=\cos(2\pi k)+\frac{\lambda}{2k}\sin(2\pi k).\]</div>
+      <p>For negative energy replace \(k\) by \(i\kappa\). The right side is half the trace of the transfer matrix around the ring. Where the seam is drawn never enters: moving it conjugates the matrix and leaves the trace alone. The position of the scatterer relative to a detector is another matter, but the spectrum depends only on \(\lambda\) and \(\alpha\). <a href="virtual-boundaries.html">Seams, scatterers, and operator domains</a> · <a href="holonomy-exploration.html">The free ring in three descriptions</a>.</p>
+      <section class="experiment" id="ring-lab" aria-label="Levels of a twisted ring with a scatterer" hidden>
+        <h3>Turn up the scatterer</h3>
+        <label for="ring-strength">Scatterer strength λ <output for="ring-strength">1.00</output></label>
+        <input id="ring-strength" type="range" min="-3" max="20" step="0.25" value="1">
+        <label for="ring-twist">Twist α <output for="ring-twist">0.25</output></label>
+        <input id="ring-twist" type="range" min="0" max="1" step="0.01" value="0.25">
+        <canvas role="img" aria-label="The four lowest energy levels against the twist from zero to one. Dots mark the levels at the selected twist." style="width:100%;height:16rem"></canvas>
+        <p>The four lowest levels against the twist \(\alpha\). Dots mark the selected twist.</p>
+        <p role="status" aria-live="polite"></p>
+      </section>
+      <h2>What the levels do</h2>
+      <p>At \(\lambda=0\) the condition gives \(k=n+\alpha\): the levels are \((n+\alpha)^2\), crossing at \(\alpha=0\) and \(1/2\). Any nonzero \(\lambda\) opens gaps at those crossings. At \(\alpha=0\) and \(\lambda=1\) the lowest levels are \(0.1019\), \(1\), \(1.2822\), \(4\). The levels \(1\) and \(4\) have not moved, because their sine modes vanish at the scatterer and do not feel it.</p>
+      <p>As \(\lambda\) grows the curves flatten toward \(n^2/4\), the levels of an interval of length \(2\pi\) with walls at both ends. At \(\alpha=1/4\) the slope \(dE/d\alpha\) of the lowest level is \(0.5\) for the free ring, \(0.164\) at \(\lambda=5\), and \(0.020\) at \(\lambda=50\). That slope is proportional to the circulating current carried by the level, so a strong scatterer stops the circulation that a twist would otherwise drive. In the limit the wave vanishes at the point, the ring has become an interval, and no twist can be detected. A negative \(\lambda\) pulls the lowest level down. Once the bound state is narrower than the ring it sits close to \(-\lambda^2/4\), the value for a delta well on the line; at \(\lambda=-2\) and \(\alpha=0\) it is \(-1.0073\).</p>
+      <p>All of these are self-adjoint problems that conserve probability. They are different experiments. The twist is global data that no local measurement on an arc can see; the scatterer is local data that a detector can find. Cutting the free ring anywhere and using the twisted matching condition reproduces the \(\lambda=0\) curves exactly, which is the sense in which that cut is virtual.</p>
+      <p>Thesis source · <a href="https://jostylr.com/pdfs/thesis.pdf#page=71">James Taylor, <cite>Connections with Bohmian Mechanics</cite>, §4.5</a>. The level condition is the standard one for a periodic delta potential, read here with the twist in place of a crystal momentum.</p>
+      <p class="page-dates">Created <time datetime="2026-12-09">December 9, 2026</time> · Last modified <time datetime="2026-12-09">December 9, 2026</time></p>
+    </article>
+    <footer><nav class="reading-path" aria-label="Related pages"><ul><li><a href="virtual-boundaries.html">When does a cut become a physical boundary?</a></li><li><a href="topological-factors.html">How topological factors enter</a></li><li><a href="holonomy-exploration.html">One circle, three descriptions</a></li></ul></nav></footer>
+  </main>
+</body>
+</html>

@@ -1,0 +1,689 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsfonts,amsthm,mathtools,bm}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage[hidelinks]{hyperref}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\DeclareMathOperator{\Sym}{Sym}
+\DeclareMathOperator{\spn}{span}
+\newcommand{\Tor}{\mathcal{T}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\bnabla}{\bar\nabla}
+
+\title{Taylor Expansions of Mappings Between Manifolds}
+\author{James Taylor}
+\date{December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Connections on the source and target of a smooth map give two candidates for
+its Taylor coefficients at a point. One differentiates the map in exponential
+coordinates. The other repeatedly differentiates its differential covariantly
+and symmetrizes. We compare them by following one source geodesic at a time.
+For any target connection the two agree through order two, and their
+third-order difference on a repeated direction is half the torsion of the image
+velocity and acceleration. For a torsion-free target they agree through order
+three, and their fourth-order difference on a repeated direction is $R(a,b)a$,
+with $a$ and $b$ the image velocity and acceleration. All orders agree when
+each image curve lies in a flat, torsion-free, totally geodesic submanifold. This
+covers every map into a flat target and every section of a vector bundle whose
+total space carries the connection induced by its splitting. Two explicit
+examples, one of them an analytic Riemannian metric on the plane, show that a
+pointwise sufficient condition in terms of the span of the curve jets is not
+necessary.
+\end{abstract}
+
+\noindent\textbf{Mathematics Subject Classification (2020).} 53B05, 53C05, 58A20.
+
+\noindent\textbf{Keywords.} Taylor expansion, exponential map, covariant
+derivative, jets, affine connection, curvature, torsion, Fa\`a di Bruno formula.
+
+\section{Introduction}
+
+Let $f\colon M\to N$ be a smooth map between manifolds with affine connections.
+To approximate $f$ near a point $p$ by a polynomial one must first say what the
+coefficients are. Two natural answers exist.
+
+The first uses the exponential maps as charts. Near $p$ and $q=f(p)$ the map is
+represented by $F_p=\log_q\circ f\circ\exp_p$, a smooth map between open sets of
+the vector spaces $T_pM$ and $T_qN$, and one takes its ordinary derivatives
+$T_k=D^kF_p(0)$. This is the expansion one obtains in normal
+coordinates~\cite{Veblen22}.
+
+The second never leaves the manifolds. The differential $df$ is a section of
+$T^*M\otimes f^*TN$, and the two connections differentiate such sections. The
+iterated covariant derivatives $C_k=\nabla^{k-1}df$ are the objects of the
+calculus of maps used in harmonic-map theory~\cite{EL83}; $C_2$ is the second
+fundamental form of the map. They are not symmetric in general, so one
+symmetrizes.
+
+For a real-valued function on a manifold, and more generally for a section of a
+vector bundle expanded by parallel transport, the two answers are known to
+coincide~\cite{Fulling89}. For maps into a curved target they need not. This
+paper determines exactly where they first part, and gives conditions under which
+they never do.
+
+The main results are the following.
+\begin{itemize}
+\item Both jets reduce to derivatives along the image $c=f\circ\gamma$ of a
+  source geodesic (Lemma~\ref{l:radial}). The source connection enters only
+  through the choice of $\gamma$, so its curvature and torsion are unrestricted.
+\item With $a=\dot c(0)$ and $b=D_t\dot c(0)$, one has $C_3(v^3)-T_3(v^3)
+  =\tfrac12\Tor(a,b)$ for any target connection, and
+  $C_4(v^4)-T_4(v^4)=R(a,b)a$ for a torsion-free target
+  (Theorem~\ref{t:low}). In particular agreement for all maps at all points of
+  an open set of the target holds exactly when the target is flat and
+  torsion-free there (Corollary~\ref{c:target}).
+\item The covariant derivatives of a composition obey a chain rule indexed by
+  set partitions with ordered blocks (Proposition~\ref{p:chain}).
+\item All orders agree if each image curve lies in a flat, torsion-free, totally
+  geodesic submanifold (Theorem~\ref{t:image}). This includes maps into flat
+  targets (Theorem~\ref{t:flat}) and sections of a vector bundle regarded as
+  maps into the total space with its split connection (Theorem~\ref{t:section}).
+\item A pointwise sufficient condition on the span of the jets of one curve
+  (Proposition~\ref{p:span}) is not necessary: Section~\ref{s:counter} gives a
+  torsion-free affine connection and an analytic Riemannian metric on the plane,
+  each with a curve whose jets agree to all orders while their span fails the
+  condition.
+\end{itemize}
+
+\paragraph{Relation to earlier work.}
+The comparison problem, the ordered chain-rule diagrams, and the flat-image and
+bundle constructions come from Chapter~6 and the appendix on radial frames of
+the author's dissertation~\cite{Tay03}. The present version corrects that
+chapter in several places, listed in Section~\ref{s:changes}, and replaces a
+conjectured converse by the counterexamples of Section~\ref{s:counter}. The
+fibre-valued expansion of a section recovered in Section~\ref{s:section}
+appears in Fulling's book~\cite[Ch.~8]{Fulling89}. The normal-coordinate
+derivatives of tensor components are placed in context by the treatment of
+affine extensions and normal tensors in~\cite{GRS98}. The partition
+combinatorics of the chain rule is explained for vector spaces
+in~\cite{Levy06}; the covariant formula here additionally keeps the order of
+the arguments. Gavrilov's work on compositions of exponential maps and on the
+Taylor series of the differential of the exponential
+map~\cite{Gavrilov06,Gavrilov12} concerns the mixed derivatives of $\exp$ that
+appear in Section~\ref{s:all}. For a retraction, the statement that the second
+derivative of its exponential-coordinate representative is its radial covariant
+acceleration~\cite[Prop.~1.2]{Said21} is a special case of the low-order
+comparison. The connection on the total space of a bundle used in
+Section~\ref{s:section} is, for the tangent bundle, the horizontal lift
+connection of~\cite{YI66}. We make no claim of priority for any individual
+statement; the proofs below are self-contained.
+
+\paragraph{Conventions.}
+All manifolds are smooth and finite-dimensional, and all connections are smooth
+affine connections. No metric is assumed unless stated. Curvature and torsion
+are
+\[
+R(X,Y)Z=[\nabla_X,\nabla_Y]Z-\nabla_{[X,Y]}Z,\qquad
+\Tor(X,Y)=\nabla_XY-\nabla_YX-[X,Y].
+\]
+In an iterated covariant derivative the newest direction of differentiation is
+written last. For a multilinear map $A$ and a vector $v$ we write $A(v^k)$ for
+$A(v,\dots,v)$. The operator $\Sym$ averages over all permutations of the
+arguments. Exponential maps and their inverses are used only locally.
+
+\section{Two jets of a map}\label{s:jets}
+
+Let $f\colon M\to N$ be smooth, fix $p\in M$, and write $q=f(p)$. Choose a
+star-shaped neighbourhood of zero in $T_pM$ so small that $\exp_p$ is a chart
+inverse there and $f(\exp_pv)$ lies in a normal neighbourhood of $q$. The
+representative of $f$ in these linearized neighbourhoods is
+\[
+F_p(v)=\log_q\bigl(f(\exp_pv)\bigr)\in T_qN .
+\]
+It takes zero to zero.
+
+\begin{definition}
+The \emph{Taylor jets} of $f$ at $p$ are the ordinary derivatives
+$T_k=D^kF_p(0)$, $k\ge1$. They are symmetric multilinear maps
+$(T_pM)^k\to T_qN$, and are intrinsic once the two connections are fixed.
+\end{definition}
+
+For fixed norms and sufficiently small $v$, Taylor's theorem on a line gives
+\begin{equation}\label{e:taylor}
+F_p(v)=\sum_{k=1}^n\frac{T_k(v^k)}{k!}
++\int_0^1\frac{(1-t)^n}{n!}\,D^{n+1}F_p(tv)[v^{n+1}]\,dt .
+\end{equation}
+On a smaller closed ball the derivative is bounded, so the remainder is
+$O(\|v\|^{n+1})$. Exponentiating the polynomial at $q$ returns an approximating
+point of $N$. The polynomial is the unique one of degree $n$ with error
+$o(\|v\|^n)$, as one sees by restricting the difference of two such polynomials
+to each line. These are finite jets; no analyticity is assumed and no
+convergence of an infinite series is claimed.
+
+\begin{definition}
+Let $C_1=df$, a section of $T^*M\otimes f^*TN$, where the fibre of $f^*TN$ at
+$p$ is $T_{f(p)}N$. Define $C_{k+1}=\nabla C_k$, using the dual of the source
+connection on the inputs and the pullback of the target connection on the
+output, with the new direction appended last. In particular
+\[
+C_2(X,Y)=\nabla^f_Y\bigl(df(X)\bigr)-df\bigl(\nabla^M_YX\bigr).
+\]
+The $C_k$ are the \emph{ordered covariant derivatives} of $f$.
+\end{definition}
+
+\begin{definition}
+Following~\cite{Tay03}, the map $f$ is \emph{covariantly normal at $p$} if
+$T_k=\Sym(C_k|_p)$ for every $k\ge1$.
+\end{definition}
+
+By polarization it suffices to compare the values of $T_k$ and $C_k$ on $v^k$
+for all $v\in T_pM$.
+
+\begin{lemma}[Radial reduction]\label{l:radial}
+Let $\gamma(t)=\exp_p(tv)$ and $c=f\circ\gamma$, and let $D_t$ denote covariant
+differentiation along $c$ in the target. Then for every $k\ge1$
+\[
+C_k|_p(v^k)=\bigl(D_t^{\,k-1}\dot c\bigr)(0),\qquad
+T_k(v^k)=\frac{d^k}{dt^k}\Big|_{t=0}\log_qc(t).
+\]
+\end{lemma}
+
+\begin{proof}
+The second identity is the chain rule applied to $t\mapsto F_p(tv)$. For the
+first, $df(\dot\gamma)=\dot c$. Since $\dot\gamma$ is parallel along $\gamma$,
+differentiating $C_k(\dot\gamma^k)$ along $\gamma$ introduces no derivatives of
+the inputs, so $D_t\bigl(C_k(\dot\gamma^k)\bigr)=C_{k+1}(\dot\gamma^{k+1})$.
+Induction on $k$ gives the claim.
+\end{proof}
+
+The same argument shows more. Along a geodesic, if a tensor input $B$ is
+parallel then repeated differentiation of a contraction $A(B)$ differentiates
+only $A$. If $A(B)$ is itself parallel, every contraction
+$(\nabla^nA)(B,\dot\gamma^n)$ with $n\ge1$ vanishes. We refer to this as the
+\emph{radial identity}.
+
+\section{The first discrepancy}\label{s:low}
+
+Throughout this section $\gamma$, $c$ and $D_t$ are as in Lemma~\ref{l:radial},
+and
+\[
+a=\dot c(0),\qquad b=D_t\dot c(0).
+\]
+
+\begin{theorem}\label{t:low}
+For any target connection, $C_1=T_1$, $C_2(v^2)=T_2(v^2)$, and
+\begin{equation}\label{e:cubic}
+C_3(v^3)-T_3(v^3)=\tfrac12\,\Tor(a,b).
+\end{equation}
+If the target connection is torsion-free on a neighbourhood of $q$, then
+$T_k=\Sym C_k|_p$ for $1\le k\le3$ and
+\begin{equation}\label{e:quartic}
+C_4(v^4)-T_4(v^4)=R(a,b)a .
+\end{equation}
+The tensors $\Tor$ and $R$ are those of the target, evaluated at $q$.
+\end{theorem}
+
+The corresponding terms of the two degree-four polynomials therefore differ by
+$R(a,b)a/4!$.
+
+\begin{proof}
+Work in normal coordinates of the target centred at $q$. Write
+$x(t)=\log_qc(t)$ and $u=x'$, and write $\Gamma_x(u,w)$ for the coordinate
+expression of the connection coefficients at the point $x$, with $u$ the
+direction of differentiation, so that along $c$
+\[
+D_tY=Y'+\Gamma_x(u,Y).
+\]
+Radial lines are geodesics, hence $\Gamma_{sz}(z,z)=0$ for all vectors $z$ and
+all small $s$. Setting $s=0$ shows that $\Gamma_0$ is alternating.
+Differentiating in $s$ at $s=0$ gives $(\partial_z\Gamma)_0(z,z)=0$, and
+differentiating twice gives $(\partial_z^2\Gamma)_0(z,z)=0$. In particular
+$a=x'(0)$ and $b=x''(0)+\Gamma_0(a,a)=x''(0)$, which with
+Lemma~\ref{l:radial} gives the statements of orders one and two.
+
+Applying the component rule twice to $u$,
+\[
+D_t^2u=x'''+(\partial_u\Gamma)_x(u,u)+\Gamma_x(x'',u)+2\,\Gamma_x(u,x'')
++\Gamma_x\bigl(u,\Gamma_x(u,u)\bigr).
+\]
+At $t=0$ the second and last terms vanish, so
+\[
+C_3(v^3)-x'''(0)=\Gamma_0(b,a)+2\,\Gamma_0(a,b)=\Gamma_0(a,b)
+=\tfrac12\,\Tor(a,b),
+\]
+the last step because $\Tor(a,b)=\Gamma_0(a,b)-\Gamma_0(b,a)$ in a coordinate
+frame. This is~\eqref{e:cubic}.
+
+Now assume the torsion vanishes near $q$. Then $\Gamma_x$ is symmetric
+throughout the chart and $\Gamma_0=0$. Write
+$G(d;u,w)=(\partial_d\Gamma)_0(u,w)$. The formula above becomes
+\[
+D_t^2u=x'''+(\partial_u\Gamma)_x(u,u)+3\,\Gamma_x(u,x'')
++\Gamma_x\bigl(u,\Gamma_x(u,u)\bigr).
+\]
+Differentiate once more and evaluate at zero. Every term containing an
+undifferentiated $\Gamma$ vanishes, including the correction
+$\Gamma_0(a,D_t^2u)$, and $(\partial_a^2\Gamma)_0(a,a)=0$. What remains beyond
+$x''''(0)$ is
+\[
+G(b;a,a)+2\,G(a;b,a)+3\,G(a;a,b)=G(b;a,a)+5\,G(a;a,b).
+\]
+Polarizing $G(z;z,z)=0$ in the direction $b$ at $z=a$ gives
+$G(b;a,a)+2\,G(a;a,b)=0$, so the remainder equals $3\,G(a;a,b)$. In the same
+coordinates, where $\Gamma_0=0$,
+\[
+R(a,b)a=G(a;b,a)-G(b;a,a)=3\,G(a;a,b).
+\]
+This proves~\eqref{e:quartic}, including its sign. The symmetrized statement
+for $k\le3$ follows by polarization, since $T_k$ is symmetric.
+\end{proof}
+
+\begin{corollary}\label{c:target}
+Let the target connection be torsion-free near $q$. The two jets agree through
+order four at $q$ for every smooth curve through $q$ if and only if $R_q=0$.
+Consequently, on an open set of a target with an arbitrary affine connection,
+$T_k=\Sym C_k$ holds through order four for all maps at all points if and only
+if the connection is flat and torsion-free there.
+\end{corollary}
+
+\begin{proof}
+Every pair $(a,b)$ occurs, for example from the curve with normal-coordinate
+expression $x(t)=ta+t^2b/2$. If $R(a,b)a=0$ for all $a,b$, polarization in $a$
+gives $R(x,y)z+R(z,y)x=0$, that is $R(x,y)z=R(y,z)x$. Applying this twice,
+the three terms of the first Bianchi identity are equal, so $3R(x,y)z=0$. The
+converse is~\eqref{e:quartic}. For the second statement, the cubic
+identity~\eqref{e:cubic} applied to all curves first forces the torsion to
+vanish on the open set, and the quartic identity then forces the curvature to
+vanish; sufficiency is Theorem~\ref{t:flat} below.
+\end{proof}
+
+Testing every curve through a single point decides the curvature there through
+order four. A single curve tests only one contraction.
+
+\begin{example}[A connection with torsion]
+On the plane let $\nabla_UV=\partial_UV+\det(U,V)\,e_y$. The added term is
+alternating, so every geodesic is a straight line and $\exp_0$ is the identity.
+For $c(t)=(t,t^2/2)$ we have $a=e_x$ and $b=e_y$, and the logarithm has zero
+cubic term. The acceleration field is the constant vector $e_y$ in coordinates,
+but its covariant derivative at zero is $\det(e_x,e_y)e_y=e_y$ rather than zero.
+Thus $C_3-T_3=e_y=\tfrac12\Tor(a,b)$, in agreement with~\eqref{e:cubic}.
+\end{example}
+
+\begin{example}[Surfaces]
+On a Riemannian surface with Gaussian curvature $K$,
+\[
+R(a,b)a=K\bigl(\langle a,b\rangle a-|a|^2b\bigr),
+\]
+which for $a\ne0$ is $-K|a|^2b_\perp$, with $b_\perp$ the component of $b$
+perpendicular to $a$. Tangential acceleration changes the speed along a path;
+only the sideways part enters the discrepancy. For the map of a flat strip onto
+the unit sphere by longitude and latitude, the image of a horizontal line at
+latitude $\phi$ has $a=\cos\phi\,E$ and $b=\cos\phi\sin\phi\,B$ in the
+orthonormal east and north frame, and a direct expansion of the spherical
+logarithm gives fourth derivatives $\cos\phi\sin\phi\,(2\cos^2\phi-1)B$ for the
+logarithm and $-\cos\phi\sin^3\phi\,B$ for the covariant derivative. Their
+difference is $-\cos^3\phi\sin\phi\,B=R(a,b)a$. On a sphere any change of speed
+along a great circle has nonzero acceleration and agreement at every order.
+\end{example}
+
+\section{The higher chain rule}\label{s:chain}
+
+For maps $M\xrightarrow{\;h\;}N\xrightarrow{\;g\;}P$ write $C_k(h)$ and
+$C_k(g)$ for the ordered covariant derivatives. Let $\pi$ run over the set
+partitions of $\{1,\dots,n\}$. Sort each block increasingly, and sort the
+blocks $B_1,\dots,B_m$ of $\pi$ by their smallest elements. For a block $B$
+write $h_B=C_{|B|}(h)\bigl((v_i)_{i\in B}\bigr)$ at $p$.
+
+\begin{proposition}[Ordered chain rule]\label{p:chain}
+For all $v_1,\dots,v_n\in T_pM$,
+\[
+C_n(g\circ h)(v_1,\dots,v_n)
+=\sum_{\pi}C_{|\pi|}(g)\big|_{h(p)}\bigl(h_{B_1},\dots,h_{B_m}\bigr).
+\]
+\end{proposition}
+
+At order two the terms are $dg(h_{12})$ and $C_2(g)(h_1,h_2)$. At order three
+they are
+\[
+dg(h_{123})+C_2(g)(h_{12},h_3)+C_2(g)(h_{13},h_2)+C_2(g)(h_1,h_{23})
++C_3(g)(h_1,h_2,h_3).
+\]
+At order four there are $1,7,6,1$ terms with one, two, three and four blocks.
+For example the partition $14|23$ contributes $C_2(g)(h_{14},h_{23})$. Moving a
+differentiated block to the end would change this ordered formula. The ordered
+lists of blocks are the chain-rule diagrams of~\cite{Tay03}.
+
+\begin{proof}
+The first derivative is the ordinary chain rule. Let $A$ be a bundle map over
+$N$ applied, after pullback by $h$, to a section $B$ over $M$. Its derivative
+in a direction $X$ is $(\nabla_{dh(X)}A)(B)+A(\nabla_XB)$, with $A$ and
+$\nabla A$ evaluated at $h(p)$; this follows from the product rule and
+compatibility of the pullback connection with contraction. Apply it to each
+term of the formula of order $n$. Differentiating the outer tensor creates the
+singleton block $\{n+1\}$ at the end. Differentiating the inner factor $j$
+appends $n+1$ to the block $B_j$ in place. Differentiation of the input fields
+cancels against the source-connection terms in the definition of
+$C_{n+1}$. Removing $n+1$ from a partition of $\{1,\dots,n+1\}$ reverses the
+construction uniquely, so each partition arises exactly once.
+\end{proof}
+
+When all the derivatives involved are symmetric this is the Fa\`a di Bruno
+formula in the partition form of~\cite{Levy06}.
+
+\section{When all orders agree}\label{s:all}
+
+\begin{theorem}[Flat targets]\label{t:flat}
+If the curvature and torsion of the target vanish on a neighbourhood of $q$,
+then every smooth $f$ is covariantly normal at $p$.
+\end{theorem}
+
+\begin{proof}
+On a small simply connected neighbourhood of $q$, zero curvature supplies a
+parallel frame. Zero torsion makes the frame fields commute, so they form a
+coordinate frame. In the resulting affine coordinates $\exp_q$ is translation
+from the tangent space and $D_t$ is ordinary differentiation of components. By
+Lemma~\ref{l:radial} both jets equal the derivatives of the components of $c$.
+Neither global affine coordinates nor completeness is used.
+\end{proof}
+
+A submanifold $Q\subset N$ is \emph{totally geodesic} if the ambient connection
+preserves fields tangent to $Q$ when differentiating in directions tangent to
+$Q$. The restriction then defines a connection on $Q$.
+
+\begin{theorem}[Flat totally geodesic images]\label{t:image}
+Suppose that for each $v\in T_pM$ the germ at $0$ of $c=f\circ\gamma_v$ lies in
+a totally geodesic submanifold $Q_v$ through $q$ whose induced connection is
+flat and torsion-free. The submanifold may depend on $v$. Then $f$ is
+covariantly normal at $p$.
+\end{theorem}
+
+\begin{proof}
+Parallel transport in $Q_v$ agrees with ambient transport of vectors tangent to
+$Q_v$, by uniqueness of solutions of the transport equation, and geodesics of
+$Q_v$ are ambient geodesics, by the geodesic equation. Hence the local ambient
+logarithm at $q$ maps $Q_v$ into $T_qQ_v$ and equals the intrinsic logarithm
+there, and $D_t$ along $c$ may be computed in $Q_v$. Both jets on $v^k$ can
+therefore be computed inside $Q_v$, where the proof of Theorem~\ref{t:flat}
+applies.
+\end{proof}
+
+\begin{corollary}\label{c:geodesic}
+If the image of $\gamma_v$ under $f$ lies in a single geodesic of the target
+for each $v$, then $f$ is covariantly normal at $p$. With $s$ an affine
+parameter on that geodesic and $c(t)=\exp_q(s(t)w)$, $s(0)=0$, both jets on
+$v^k$ equal $s^{(k)}(0)\,w$.
+\end{corollary}
+
+Such a curve can change speed, stop, or turn around. If the map preserves
+affine parameters, all terms of degree above one vanish on each ray; isometries
+of a Riemannian manifold are an example. On an interval where the image
+velocity is nonzero, the condition $D_t\dot c=\alpha\,\dot c$ with $\alpha$
+smooth characterizes a reparametrized geodesic. At a stop the statement about
+the image remains meaningful, while the acceleration criterion can fail, as
+$s(t)=t^2$ shows.
+
+\medskip
+We now record a pointwise sufficient condition. Let $H=\exp_q$, regarded as a
+map from a neighbourhood of zero in $T_qN$, with the constant connection, into
+$N$. Then $dH_0=I$ and $C_j(H)_0(w^j)=0$ for $j\ge2$, since radial lines
+exponentiate to geodesics. Mixed ordered derivatives of $H$ at zero can be
+nonzero.
+
+\begin{definition}
+A subspace $W\subset T_qN$ is \emph{flat for $\exp_q$} if $C_m(H)_0$ vanishes
+on every ordered $m$-tuple of vectors of $W$, for every $m\ge2$.
+\end{definition}
+
+\begin{proposition}\label{p:span}
+Fix $v\in T_pM$ and let $W=\spn\{C_j(f)_p(v^j):j\ge1\}$. If $W$ is flat for
+$\exp_q$, then $T_k(v^k)=C_k(v^k)$ for all $k$.
+\end{proposition}
+
+\begin{proof}
+Write $c(t)=H(x(t))$ and apply Proposition~\ref{p:chain} to the composition
+along the line $t\mapsto x(t)$, whose ordered covariant derivatives in the flat
+space $T_qN$ are $x^{(j)}$. The one-block term of order $n$ is
+$dH_0\,x^{(n)}(0)=x^{(n)}(0)=T_n(v^n)$. Every other term is $C_m(H)_0$ with
+$m\ge2$ applied to derivatives $x^{(j)}(0)$ with $j<n$. By induction these
+equal $C_j(v^j)$ and so lie in $W$, and the term vanishes. Hence
+$C_n(v^n)=(D_t^{\,n-1}\dot c)(0)=x^{(n)}(0)$.
+\end{proof}
+
+\section{A section as a map into its total space}\label{s:section}
+
+Let $\pi\colon E\to M$ be a vector bundle with a linear connection $\nabla^E$,
+and keep the affine connection $\nabla^M$ on the base. A tangent vector to $E$
+is represented by a curve $e(t)\in E_{\gamma(t)}$. The connector $K_E$ sends its
+velocity to $\nabla^E_te$. Thus
+\[
+S=(d\pi,K_E)\colon TE\longrightarrow\pi^*(TM\oplus E)
+\]
+is a bundle isomorphism over $E$, whose two components are the base velocity
+and the vertical velocity measured in a parallel frame.
+
+\begin{definition}
+The \emph{split connection} on the manifold $E$ is
+\[
+\bnabla_UV=S^{-1}\Bigl(\bigl(\pi^*(\nabla^M\oplus\nabla^E)\bigr)_U(SV)\Bigr).
+\]
+\end{definition}
+
+Even for a metric bundle this uses no metric on $E$ as a manifold. For $E=TM$
+with $\nabla^E=\nabla^M$ it is characterized on basic lifts by
+$\bnabla_{X^H}Y^H=(\nabla_XY)^H$ and $\bnabla_{X^H}Y^V=(\nabla_XY)^V$, with both
+derivatives in vertical directions equal to zero; this is the horizontal lift
+connection~\cite{YI66}.
+
+A geodesic of $\bnabla$ has parallel velocity in each component of the
+splitting, so $\nabla^M_t\dot\gamma=0$ and $(\nabla^E_t)^2e=0$. In a parallel
+frame along $\gamma$ the second equation is $e''=0$. For initial point
+$z\in E_p$ and initial velocity with components $(v,w)$ the geodesic is
+\begin{equation}\label{e:geo}
+\gamma(t)=\exp_p(tv),\qquad e(t)=P_{0,t}(z+tw),
+\end{equation}
+with $P_{0,t}\colon E_p\to E_{\gamma(t)}$ the parallel transport of $\nabla^E$
+along $\gamma$.
+
+\begin{theorem}[Sections]\label{t:section}
+Every smooth section $\sigma\colon M\to(E,\bnabla)$ is covariantly normal at
+every point.
+\end{theorem}
+
+\begin{proof}
+Let $\gamma$ be a short embedded geodesic of the base through $p$, with affine
+parameter $t$, and choose a parallel frame of $E$ along $\gamma$. The parameter
+and the fibre coordinates in this frame are coordinates on the submanifold
+$E|_\gamma$. Their coordinate vector fields have constant components under $S$
+with respect to parallel frames, so they are $\bnabla$-parallel along
+$E|_\gamma$. Hence $E|_\gamma$ is totally geodesic, and its induced connection
+is flat and torsion-free, whether or not the ambient connection has torsion.
+For the constant geodesic the same argument applies to the single fibre $E_p$.
+Since $\sigma\circ\gamma$ lies in $E|_\gamma$, Theorem~\ref{t:image} applies.
+The path independence used here is local, on a short arc; a closed geodesic of
+the base can have holonomy.
+\end{proof}
+
+There is also a direct formula. By~\eqref{e:geo}, at $z=\sigma(p)$ the normal
+representative of the section in the splitting is
+$\bigl(v,\;P_{0,1}^{-1}\sigma(\exp_pv)-z\bigr)$. Differentiating the transported
+section along a ray differentiates covariantly before transport. With
+$\nabla^k\sigma$ formed from the base and bundle connections this gives the
+fibre-valued expansion
+\begin{equation}\label{e:section}
+\sigma(\exp_pv)=P_{0,1}\Biggl[\sum_{k=0}^n\frac{(\nabla^k\sigma)_p(v^k)}{k!}
++O(\|v\|^{n+1})\Biggr],
+\end{equation}
+where the term $k=0$ is $\sigma(p)$ and the bracket lies in $E_p$. This is the
+classical expansion of a section by parallel
+transport~\cite[eqs.~(8.30)--(8.31)]{Fulling89}.
+
+\begin{corollary}[Radial frames]\label{c:radial}
+Extend a basis of $E_p$ by parallel transport along the radial geodesics from
+$p$. Every extended basis section has vanishing symmetrized covariant
+derivatives of all positive orders at $p$. Consequently the symmetric jets of a
+section, expressed in this frame, are the ordinary Taylor derivatives of its
+coefficients in normal coordinates of the base. For a covariant $\ell$-tensor
+expressed in the normal coordinate coframe, the full diagonal contraction of
+$\nabla^n$, which takes $\ell+n$ equal vectors, agrees with the corresponding
+ordinary derivative of its components.
+\end{corollary}
+
+\begin{proof}
+Each extended basis section is parallel along every radial geodesic, so the
+radial identity gives $(\nabla^ns)_p(v^n)=0$ for $n\ge1$. For the last
+statement, along a radial line all $\ell$ arguments are the parallel velocity,
+which has constant coordinate components.
+\end{proof}
+
+A radial parallel frame and a coordinate frame need not agree away from the
+centre.
+
+\begin{remark}[The antisymmetric part]
+With the newest direction last,
+\[
+(\nabla^2\sigma)(Y,X)-(\nabla^2\sigma)(X,Y)
+=R^E(X,Y)\sigma-\nabla^E_{\Tor^M(X,Y)}\sigma .
+\]
+If $\nabla^E$ preserves a Hermitian metric then
+$\langle R^E(X,Y)s,u\rangle+\langle s,R^E(X,Y)u\rangle=0$. In a radial frame at
+its centre the antisymmetrized second derivative of a frame section is the
+curvature action, each ordered second derivative carrying half of it with a
+sign fixed by the order.
+\end{remark}
+
+\section{A jet span need not be flat}\label{s:counter}
+
+The dissertation~\cite{Tay03} conjectured a converse to
+Proposition~\ref{p:span}: that failure of flatness of the span $W$ would force
+a discrepancy between the jets on that ray. A curve samples very few of the
+mixed derivatives entering the definition of flatness, and the conjecture is
+false.
+
+\begin{proposition}\label{p:affine}
+On $\R^2$ with coordinates $(x,y)$ let $\partial$ be the standard derivative,
+$\omega=x\,dy-y\,dx$, and
+\[
+\nabla_UV=\partial_UV+(y-x^2)\,\omega(U)\,\omega(V)\,\partial_x .
+\]
+This connection is torsion-free and $\exp_0$ is the identity in these
+coordinates. Along $c(t)=(t,t^2)$ the Taylor and covariant jets at $0$ agree to
+all orders, and $\dot c(0)=(1,0)$ and $D_t\dot c(0)=(0,2)$ span the plane. The
+plane is not flat for $\exp_0$:
+\[
+C_5(\exp_0)_0(e_x,e_x,e_y,e_y,e_y)=6\,e_x .
+\]
+\end{proposition}
+
+\begin{proof}
+The added term $\Gamma(U,V)=(y-x^2)\omega(U)\omega(V)\partial_x$ is symmetric,
+so the torsion vanishes. On a line through the origin $\omega$ annihilates the
+radial velocity, so the line is an affinely parametrized geodesic and $\exp_0$
+is the identity. Along the parabola $y-x^2=0$, so $\Gamma$ vanishes there and
+covariant differentiation along $c$ is ordinary differentiation of components
+for every $t$. Since the logarithm at $0$ is the identity as well, the two jets
+coincide to all orders.
+
+Regard $H=\exp_0$ as the identity map from the flat plane to the plane with
+$\nabla$. Then $C_2(H)=\Gamma$, and in particular
+$\Gamma^x_{xx}=(y-x^2)y^2$. All components of $\Gamma$ vanish to order at least
+three at the origin, so the three further covariant differentiations of this
+component at the origin reduce to partial derivatives:
+\[
+C_5(H)_0(e_x,e_x,e_y,e_y,e_y)=\partial_y^3\bigl[(y-x^2)y^2\bigr]_0\,e_x=6\,e_x .
+\qedhere
+\]
+\end{proof}
+
+\begin{proposition}\label{p:metric}
+With the same $\omega$ and $c$, equip $\R^2$ with the analytic Riemannian
+metric
+\[
+g=dx^2+dy^2+(y-x^2)^2\,\omega\otimes\omega .
+\]
+For its Levi-Civita connection $\exp_0$ is the identity, the two jets of $c$ at
+$0$ agree to all orders, and the $y$-component of
+$C_5(\exp_0)_0(e_x,e_x,e_y,e_y,e_y)$ is $-18$.
+\end{proposition}
+
+\begin{proof}
+The perturbation vanishes to second order along the parabola, so there the
+metric and its first derivatives coincide with those of the Euclidean metric
+and the Christoffel symbols vanish. Hence covariant differentiation along $c$
+is ordinary differentiation.
+
+To see that $\exp_0$ is the identity, let $z$ and $W$ be constant vector
+fields. Along the ray $tz$ one has $\omega(z)=0$, so $g(z,W)=z\cdot W$ there,
+and the derivative of $g(z,z)$ in the direction $W$ vanishes there because the
+added term contains the factor $\omega(z)^2$. The Koszul formula gives
+$2g(\nabla_zz,W)=2z\,g(z,W)-W\,g(z,z)=0$ along the ray, so the ray is a
+geodesic.
+
+The perturbation of the metric begins in degree four, so $\Gamma$ vanishes to
+order three at the origin and, as before, the fifth covariant derivative reduces
+to a third partial derivative of $\Gamma^y_{xx}$. On the $y$-axis the metric is
+diagonal with $g_{yy}=1$, $g_{xx}=1+y^4$, and
+$\partial_xg_{xy}=-y^3$, so
+\[
+\Gamma^y_{xx}(0,y)=\partial_xg_{xy}(0,y)-\tfrac12\,\partial_yg_{xx}(0,y)
+=-y^3-2y^3=-3y^3,
+\]
+whose third derivative is $-18$.
+\end{proof}
+
+In both examples a single curve has matching jets to all orders while the span
+of its jets fails the flatness test. Proposition~\ref{p:span} is therefore
+sufficient and not necessary, for affine connections and for Riemannian metrics
+alike.
+
+\section{Conclusions and changes from the dissertation}\label{s:changes}
+
+For unrestricted maps into a torsion-free target, degree three is always safe,
+and degree four detects curvature once the curve is varied. In dimension two the
+signed correction is computed from three quantities: the Gaussian curvature,
+the speed, and the sideways acceleration. The flat-image and bundle-section
+theorems explain why particular maps agree at every order on curved spaces. The
+counterexamples distinguish a characterization of a target, tested by all maps,
+from a characterization of a single map.
+
+The following points differ from Chapter~6 and the radial-frame appendix
+of~\cite{Tay03}.
+\begin{enumerate}
+\item In \S6.10 of the dissertation the general third derivative contains
+  $D^2[\partial_i](df(v),df(v))$. After choosing $df(v)=\partial_1$ the
+  displayed specialization substitutes $\partial_2$ in both slots. Restoring
+  $\partial_1$ removes the apparent cubic obstruction for torsion-free targets.
+  Theorem~\ref{t:low} replaces that case analysis.
+\item Nonzero acceleration on the sphere was too broad a condition for failure;
+  the perpendicular component controls the quartic term. The argument that
+  differentiated a pointwise proportionality factor also needed regularity near
+  stationary velocities. Corollary~\ref{c:geodesic} avoids that assumption.
+\item The definition of a flat subspace needs $m\ge2$, since
+  $d(\exp_q)_0=I$. The induction in the proof of Proposition~\ref{p:span}
+  supplies a step missing from the original argument.
+\item The arity in the diagonal tensor identity, the factorials in the section
+  polynomial~\eqref{e:section}, and the torsion sign and antisymmetrization
+  factor in the radial-frame appendix have been corrected.
+\item The flat-target and section conclusions survive. The section theorem
+  refers to the split connection of Section~\ref{s:section}, which the
+  dissertation left implicit.
+\item Section~\ref{s:counter} replaces the conjectured converse by explicit
+  counterexamples.
+\end{enumerate}
+
+\paragraph{Acknowledgement.}
+The web version of this paper, with worked examples on a flat torus, a sphere
+and a ring torus, is maintained at the author's site \emph{Academic
+Wanderings}. The numerical checks there include the exact spherical logarithm
+and geodesic shooting on the torus, both of which reproduce the coefficient and
+sign of~\eqref{e:quartic}.
+
+\bibliographystyle{abbrv}
+\bibliography{references}
+
+\end{document}

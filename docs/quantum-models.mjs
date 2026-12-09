@@ -35,3 +35,26 @@ export function diracState(momentum, phaseDegrees) {
     positiveWeight: probability(overlapReal ** 2 + overlapImaginary ** 2),
   };
 }
+
+// Spin-up Gaussian exp(-r^2/2) in three dimensions (hbar = m = 1), either held
+// in the unit-frequency trap or released. Motion in the plane perpendicular to
+// the spin axis under the convective current and under the Dirac-limit current,
+// which adds (1/2 rho) curl(rho z) = (z x r)/s^2 with s^2 = 1 + t^2 when released.
+export function spinGaussianPaths([x, y], time, released) {
+  const spread = released ? Math.sqrt(1 + time ** 2) : 1;
+  const angle = released ? Math.atan(time) : time;
+  const c = Math.cos(angle), s = Math.sin(angle);
+  return {
+    spread, angle,
+    convective: [spread * x, spread * y],
+    diracLimit: [spread * (c * x - s * y), spread * (s * x + c * y)],
+  };
+}
+
+export function spinGaussianVelocities([x, y], time, released) {
+  const s2 = released ? 1 + time ** 2 : 1, radial = released ? time / s2 : 0;
+  return {
+    convective: [radial * x, radial * y],
+    diracLimit: [radial * x - y / s2, radial * y + x / s2],
+  };
+}

@@ -47,7 +47,7 @@ class Page(HTMLParser):
         if tag == "nav" and "page-context" in attrs.get("class", "").split():
             self.in_context = True
         if tag == "li" and "catalogue-entry" in attrs.get("class", "").split():
-            self.entry = {key: attrs.get(f"data-{key}", "") for key in ("topic", "category", "tags")}
+            self.entry = {key: attrs.get(f"data-{key}", "") for key in ("topic", "category", "tags", "created", "modified")}
             self.entries.append(self.entry)
         if tag == "a" and "entry-title" in attrs.get("class", "").split() and self.entry is not None:
             self.entry["href"] = attrs.get("href", "")
@@ -125,6 +125,8 @@ for entry in catalogue.entries:
     expected_links = {f"browse.html?category={entry['category']}", *(f"browse.html?tag={tag}" for tag in tags)}
     if not expected_links.issubset(context):
         errors.append(f"{href}: context category/tags differ from the catalogue")
+    if [entry["created"], entry["modified"]] != pages[ROOT / href].dates:
+        errors.append(f"{href}: catalogue dates differ from the page; run tools/sync-catalogue-dates.py")
     topic_links = pages[ROOT / href].topic_links
     if len(topic_links) != 1:
         errors.append(f"{href}: expected exactly one primary topic link")

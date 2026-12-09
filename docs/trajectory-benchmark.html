@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Run the two trajectory iterations from Chapter 7 on a breathing Gaussian, then compare a first update with a converged barrier solution.">
+  <title>A benchmark for the two thesis iterations · Academic Wanderings</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.19.1/dist/katex.min.css"
+    integrity="sha384-WwGtaC6ywCHxA5cstpj/3+xIZvTez8dq2IcBQaXRkenHZ7FVVq1ZROtURwfbtTlG" crossorigin="anonymous">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.19.1/dist/katex.min.js"
+    integrity="sha384-a1WQdjRj162i159OYq041X6I4K8NenkrI09LlPmiHg0YOb7CR+wJOraXwK9abpnE" crossorigin="anonymous"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.19.1/dist/contrib/auto-render.min.js"
+    integrity="sha384-bjyGPfbij8/NDKJhSGZNP/khQVgtHUE5exjm4Ydllo42FwIgYsdLO2lXGmRBf5Mz" crossorigin="anonymous"></script>
+  <script defer src="math.js"></script>
+  <script type="module" src="trajectory-benchmark.mjs"></script>
+</head>
+<body>
+  <main class="page page--article">
+    <nav class="site-header" aria-label="Site"><a class="site-title" href="index.html">Academic Wanderings</a><a href="browse.html">Browse all pages</a></nav>
+    <nav class="page-context" aria-label="Page topics"><a class="topic-label" href="trajectory-iterations.html">Quantum trajectory methods</a><a class="tag" href="browse.html?category=exploratory">Exploratory</a><a class="tag" href="browse.html?tag=wave-packets">Wave packets</a><a class="tag" href="browse.html?tag=jacobians">Jacobians</a><a class="tag" href="browse.html?tag=scattering">Scattering</a><a class="tag" href="browse.html?tag=transport">Transport</a></nav>
+    <article class="taylor-article">
+      <header><p class="eyebrow">Exploratory · Quantum trajectory methods</p><h1>A benchmark for the two thesis iterations</h1></header>
+      <p class="lede">The displaced oscillator packet shows that the two iterations of Chapter 7 can converge. It is an easy case: the cloud only translates, so its quantum force never depends on position. What happens when the width of the cloud has to change, and when a barrier splits it?</p>
+      <p>This page runs two tests with known answers. Units are \(\hbar=m=1\). <a href="trajectory-iterations.html">The two update rules, A1 and A2</a> · <a href="chemical-trajectories.html">Why a common benchmark is useful</a>.</p>
+      <h2>Stage one: a cloud that breathes</h2>
+      <p>Put the amplitude \(e^{-a^2/(2w^2)}\) with zero phase in the oscillator \(V=x^2/2\). For \(w\ne1\) the packet is squeezed and its width oscillates. Every flow in this problem has the form \(X(a,t)=b(t)\,a\), so a single function \(b\) describes the whole cloud. With \(\kappa=1/w^4\), <a href="flow-equation.html">the flow equation</a> gives the exact answer</p>
+      <div class="math-display">\[\ddot b+b=\frac{\kappa}{b^3},\qquad b(t)^2=\cos^2t+\kappa\sin^2t .\]</div>
+      <p>Now apply the two updates to a trial width \(b_n\). The trial density is a Gaussian of width \(w\,b_n\), whose quantum force at \(x\) is \(\kappa x/b_n^4\).</p>
+      <ul>
+        <li><strong>A2</strong> solves Newton’s equation in that old force field: \(\ddot b_{n+1}=-b_{n+1}+\kappa\,b_{n+1}/b_n^4\), with \(b_{n+1}(0)=1\) and \(\dot b_{n+1}(0)=0\).</li>
+        <li><strong>A1</strong> carries the action along the old flow. Its quadratic coefficient is \(\alpha_n(t)=\int_0^t(\dot b_n^2-b_n^2+\kappa/b_n^2)\,ds\), and following the gradient of the action gives \(\dot b_{n+1}=\alpha_n\,b_{n+1}/b_n^2\).</li>
+      </ul>
+      <p>Both have the exact width as a fixed point: for A1, \(\alpha=b\dot b\) reproduces the equation above after one differentiation. The starting guess is a cloud at rest, \(b_0=1\).</p>
+      <section class="experiment" id="width-lab" aria-label="Iterate the width of a breathing Gaussian" hidden>
+        <h3>Iterate the width over one period</h3>
+        <label for="width-method">Update rule</label>
+        <select id="width-method"><option value="2" selected>A2: new force field</option><option value="1">A1: transported action</option></select>
+        <label for="width-initial">Initial width parameter w <output for="width-initial">0.80</output></label>
+        <input id="width-initial" type="range" min="0.5" max="2" step="0.05" value="0.8">
+        <label for="width-window">Window length <output for="width-window">1.00</output></label>
+        <input id="width-window" type="range" min="0.25" max="6.25" step="0.25" value="1">
+        <label for="width-iterations">Updates per window <output for="width-iterations">6</output></label>
+        <input id="width-iterations" type="range" min="1" max="12" step="1" value="6" data-digits="0">
+        <canvas role="img" aria-label="Width of the cloud against time over one oscillator period. The solid curve is exact and the dashed curve is the iterated width." style="width:100%;height:15rem"></canvas>
+        <p>Width against time over one period. Solid: exact. Dashed: iterated, drawn as far as the method reached.</p>
+        <p role="status" aria-live="polite"></p>
+      </section>
+      <h3>What the runs show</h3>
+      <p>On a window of length one with \(w=0.8\), the largest error of A2 after successive updates is \(0.39\), \(0.050\), \(0.0054\), \(3.3\times10^{-4}\), \(1.0\times10^{-5}\). A1 gives \(0.63\), \(0.014\), \(0.0041\), \(3.3\times10^{-4}\), \(8\times10^{-6}\). After that the error stops falling because the time grid, with 200 steps per unit time, limits it.</p>
+      <p>Set the window to the whole period and A2 fails at its second update. The resting guess overestimates the quantum force, the first update spreads far too much, and the second then collapses through zero width. At zero width the trial paths cross, the density is infinite, and the next update has no meaning. For \(w&gt;1\) the failure comes one step sooner and can be computed by hand: the first A2 update is \(\cos(\sqrt{1-\kappa}\,t)\), which vanishes at \(t=\pi/(2\sqrt{1-\kappa})\), about \(2.05\) for \(w=1.25\).</p>
+      <table>
+        <caption>Longest single window, to the nearest 0.1, on which twelve updates reach an error below \(10^{-4}\)</caption>
+        <thead><tr><th scope="col">\(w\)</th><th scope="col">A2</th><th scope="col">A1</th></tr></thead>
+        <tbody><tr><td>0.6</td><td>2.8</td><td>3.3</td></tr><tr><td>0.8</td><td>2.8</td><td>3.7</td></tr><tr><td>1.25</td><td>2.0</td><td>2.4</td></tr><tr><td>1.6</td><td>1.7</td><td>2.2</td></tr></tbody>
+      </table>
+      <p>Restarting cures it. Iterate on a short window, keep the converged width and its rate, and start the next window from there. With windows of length one and six updates each, both rules follow the full period for \(w=0.8\) with error below \(4\times10^{-5}\). So in this family the iterations behave like Picard iteration for an ordinary differential equation: fast convergence on a short interval, and a restart to go further. These are numerical observations on one family of states. They do not prove convergence, and the position-independent structure of the Gaussian family hides the derivative estimates that a general cloud needs.</p>
+      <h2>Stage two: a barrier, and what one update gets right</h2>
+      <p>Send the packet \(\pi^{-1/4}w^{-1/2}e^{-(x-x_0)^2/(2w^2)+ip_0x}\) with \(x_0=-7\), \(w=1.5\), \(p_0=2\) at the Eckart barrier \(V(x)=V_0\,\mathrm{sech}^2x\). Its mean kinetic energy is \(2\). A reference wave comes from split-step Fourier propagation on a periodic grid of 1024 points to time \(9\). On the line a guided point keeps its quantile of \(|\psi|^2\), so the grid wave gives exact guided paths without differentiating anything. <a href="bohmian-trajectories.html">Why quantiles are preserved</a>.</p>
+      <p>There is an independent check on the grid. The Eckart barrier has a closed-form transmission probability for each plane wave,</p>
+      <div class="math-display">\[T(k)=\frac{\sinh^2(\pi k)}{\sinh^2(\pi k)+\cosh^2\!\big(\tfrac{\pi}{2}\sqrt{8V_0-1}\big)},\]</div>
+      <p>and averaging it over the packet’s momentum density gives the probability that finally passes. [<a href="https://doi.org/10.1103/PhysRev.35.1303">Eckart, The Penetration of a Potential Barrier by Electrons</a>]</p>
+      <p>For a trajectory method, try the first A2 update from the simplest guess, uniform translation \(X_0(a,t)=a+p_0t\). Its density is the initial Gaussian carried along, so its quantum force is exactly \((x-x_0-p_0t)/w^4\). Each new path solves Newton’s equation in the barrier plus that force.</p>
+      <section class="experiment" id="barrier-lab" aria-label="Compare guided paths with a first update at a barrier" hidden>
+        <h3>Follow one starting point to the barrier</h3>
+        <label for="barrier-height">Barrier height V₀ <output for="barrier-height">2.00</output></label>
+        <input id="barrier-height" type="range" min="0.5" max="4" step="0.5" value="2">
+        <label for="barrier-quantile">Starting quantile of the point <output for="barrier-quantile">0.50</output></label>
+        <input id="barrier-quantile" type="range" min="0.02" max="0.98" step="0.02" value="0.5">
+        <canvas role="img" aria-label="Position against time for a packet meeting a barrier at the origin. Thin curves are guided paths, the thick curve is the selected guided path, and the dashed curve is the first update from the same starting point." style="width:100%;height:17rem"></canvas>
+        <p>Position against time; the barrier sits at zero. Thin curves: guided paths at five quantiles. Thick: the selected guided path. Dashed: the first A2 update from the same starting point.</p>
+        <p role="status" aria-live="polite"></p>
+      </section>
+      <table>
+        <caption>Probability transmitted, in percent. The first-update column counts 200 equally weighted starting points.</caption>
+        <thead><tr><th scope="col">\(V_0\)</th><th scope="col">Grid wave</th><th scope="col">Eckart average</th><th scope="col">First A2 update</th></tr></thead>
+        <tbody><tr><td>1</td><td>89.1</td><td>89.1</td><td>61.0</td></tr><tr><td>2</td><td>54.6</td><td>54.6</td><td>47.0</td></tr><tr><td>3</td><td>23.4</td><td>23.4</td><td>25.5</td></tr><tr><td>4</td><td>7.7</td><td>7.7</td><td>5.0</td></tr></tbody>
+      </table>
+      <p>The two wave calculations agree to the digits shown. The first update is recognizably a tunneling calculation: at \(V_0=3\) and \(4\) the barrier is higher than the mean energy, yet a fraction of the paths cross. Its numbers are off by several points, and by much more for the low barrier. The update also lets paths cross one another, which guided paths on a line never do. Move the quantile slider through the middle of the packet to see points whose two fates differ.</p>
+      <p>The second update is where the real difficulty begins. It needs the density of the first-update cloud, hence the Jacobian of a computed flow and three further derivatives. Where reflected and incoming waves interfere, the exact density develops deep minima and the exact paths bunch and thin out. That is the node problem met by every method in <a href="chemical-trajectories.html">the chemical-physics review</a>. Stage one suggests short windows with restarts as the way to attempt it. This page supplies the target such an attempt must hit: the transmitted fraction and the guided paths.</p>
+      <p>Thesis source · <a href="https://jostylr.com/pdfs/thesis.pdf#page=148">James Taylor, <cite>Connections with Bohmian Mechanics</cite>, §7.2</a>.</p>
+      <p class="page-dates">Created <time datetime="2026-12-09">December 9, 2026</time> · Last modified <time datetime="2026-12-09">December 9, 2026</time></p>
+    </article>
+    <footer><nav class="reading-path" aria-label="Related pages"><ul><li><a href="trajectory-iterations.html">The two thesis iterations</a></li><li><a href="chemical-trajectories.html">Quantum trajectories in computational chemistry</a></li><li><a href="flow-equation.html">An equation for an entire cloud of paths</a></li></ul></nav></footer>
+  </main>
+</body>
+</html>
