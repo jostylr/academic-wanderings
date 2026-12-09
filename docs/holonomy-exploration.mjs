@@ -1,11 +1,11 @@
 import { circleState } from "./holonomy-models.mjs";
+import { complexText, fixed, resetInputs } from "./lab.mjs";
 
 const lab = document.getElementById("holonomy-lab");
 const controls = Object.fromEntries(["alpha", "mode", "radius", "time", "seam"]
   .map(name => [name, lab.querySelector(`#circle-${name}`)]));
-const format = value => (Math.abs(value) < 0.00005 ? 0 : value).toFixed(4);
-const complex = ([real, imaginary]) =>
-  `${format(real)} ${imaginary < -0.00005 ? "−" : "+"} ${format(Math.abs(imaginary))}i`;
+const format = fixed(4);
+const complex = value => complexText(value, 4);
 
 function update() {
   const alpha = controls.alpha.valueAsNumber;
@@ -41,7 +41,7 @@ for (const [name, control] of Object.entries(controls)) {
   control.addEventListener(name === "seam" ? "change" : "input", update);
 }
 lab.querySelector("#circle-reset").addEventListener("click", () => {
-  for (const name of ["alpha", "mode", "radius", "time"]) controls[name].value = controls[name].defaultValue;
+  resetInputs(["alpha", "mode", "radius", "time"].map(name => controls[name]));
   controls.seam.value = "0";
   update();
 });

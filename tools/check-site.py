@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Check static links and catalogue coverage without fetching external sources."""
 from collections import Counter
+from datetime import date
 from html.parser import HTMLParser
 from pathlib import Path
 import re
@@ -26,6 +27,8 @@ class Page(HTMLParser):
         self.options = {}
         self.select = None
         self.h1_count = 0
+        self.in_dates = False
+        self.dates = []
 
     def handle_starttag(self, tag, attributes):
         attrs = dict(attributes)
@@ -37,6 +40,10 @@ class Page(HTMLParser):
             self.has_article = True
         if tag == "h1":
             self.h1_count += 1
+        if tag == "p" and "page-dates" in attrs.get("class", "").split():
+            self.in_dates = True
+        if tag == "time" and self.in_dates:
+            self.dates.append(attrs.get("datetime", ""))
         if tag == "nav" and "page-context" in attrs.get("class", "").split():
             self.in_context = True
         if tag == "li" and "catalogue-entry" in attrs.get("class", "").split():
@@ -58,6 +65,8 @@ class Page(HTMLParser):
                     self.context_links.append(attrs[key])
 
     def handle_endtag(self, tag):
+        if tag == "p":
+            self.in_dates = False
         if tag == "nav":
             self.in_context = False
         if tag == "select":
@@ -122,6 +131,18 @@ for entry in catalogue.entries:
     elif topic_destinations.setdefault(entry["topic"], topic_links[0]) != topic_links[0]:
         errors.append(f"{href}: primary topic destination differs from its topic companions")
 
+# Every article states when it was created and last modified, in ISO form.
+for path, page in pages.items():
+    if not page.has_article:
+        continue
+    try:
+        created, modified = (date.fromisoformat(value) for value in page.dates)
+    except ValueError:
+        errors.append(f"{path.name}: expected page-dates with two ISO <time datetime> values")
+        continue
+    if not created <= modified <= date.today():
+        errors.append(f"{path.name}: created/last-modified dates are out of order or in the future")
+
 for path in sorted(ROOT.glob("*.mjs")):
     for module in re.findall(r'from\s+[\'"](\.[^\'"]+)[\'"]', path.read_text()):
         if not (path.parent / module).resolve().is_file():
@@ -131,4 +152,4 @@ if errors:
     print("\n".join(errors), file=sys.stderr)
     sys.exit(1)
 print(f"PASS: {len(pages)} HTML pages, {local_count} local links/assets/fragments, "
-      f"{len(article_names)} catalogued articles, filter metadata and module imports")
+      f"{len(article_names)} catalogued and dated articles, filter metadata and module imports")

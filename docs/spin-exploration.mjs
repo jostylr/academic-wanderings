@@ -1,9 +1,10 @@
 import { spinState } from "./quantum-models.mjs";
+import { fixed, resetInputs } from "./lab.mjs";
 
 const lab = document.getElementById("spin-lab");
 const rotation = lab.querySelector("#spin-angle");
 const analyzer = lab.querySelector("#analyzer-angle");
-const number = value => (Math.abs(value) < 0.0005 ? 0 : value).toFixed(3);
+const number = fixed(3);
 
 function update() {
   const alpha = rotation.valueAsNumber;
@@ -32,8 +33,7 @@ function update() {
 rotation.addEventListener("input", update);
 analyzer.addEventListener("input", update);
 lab.querySelector("#spin-reset").addEventListener("click", () => {
-  rotation.value = 0;
-  analyzer.value = 0;
+  resetInputs([rotation, analyzer]);
   update();
 });
 update();
