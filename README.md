@@ -66,7 +66,8 @@ subsystem-isolation limits.
 
 - [Web pages](docs/index.html) are written directly in HTML and use KaTeX for
   mathematics. Individual pages can add RatMath JavaScript modules for
-  interactive examples.
+  interactive examples. Each experiment keeps its formulas in a DOM-free
+  calculation module and shares page plumbing through `docs/lab.mjs`.
 - [TeX drafts](tex/) contains the standalone manuscripts, editorial reviews,
   and shared BibTeX database.
 - A local reference archive, when present, lives in `thesis/`. The directory
@@ -94,6 +95,13 @@ The catalogue script reads this static markup, so no generated manifest or build
 is required. Add a homepage path only when it helps a reader enter a topic;
 the catalogue is the complete listing. Keep existing URLs and fragment IDs.
 
+End each article with its dates, just before `</article>`, and update the second
+one when the content changes:
+
+```html
+<p class="page-dates">Created <time datetime="2026-11-25">November 25, 2026</time> · Last modified <time datetime="2026-12-09">December 9, 2026</time></p>
+```
+
 Run the dependency-free checks from the repository root:
 
 ```sh
@@ -104,10 +112,12 @@ git diff --check
 ```
 
 The site check covers local links, fragments, module imports, catalogue coverage,
-and filter metadata. The Node tests check catalogue filtering/sorting and compare
+filter metadata, and each article's created/last-modified dates. The Node tests check catalogue filtering/sorting and compare
 the quantum and transport experiments against independent calculations, including
 matrix exponentials, polygon area, continuity/action residuals, circle boundary
-conditions and gauge transformations, and the sphere's metric Laplacian. Identity
+conditions and gauge transformations, and the sphere's metric Laplacian. The
+Taylor examples are checked against an independent great-circle logarithm and
+against geodesic shooting on the ring torus. Identity
 tests additionally check the wave PDE, permutation covariance, continuity,
 trajectory convergence, and mixed-statistics gluing. A minimal DOM adapter checks
 the species experiment's actual IDs and handlers; it does not replace browser QA. For changed

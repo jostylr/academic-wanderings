@@ -1,6 +1,11 @@
-const tubeAngle = document.getElementById("tube-angle");
-const canvas = document.getElementById("torus-view");
+import { torusParallel } from "./taylor-models.mjs";
+import { fixed } from "./lab.mjs";
+
+const lab = document.getElementById("torus-lab");
+const tubeAngle = lab.querySelector("#tube-angle");
+const canvas = lab.querySelector("#torus-view");
 const context = canvas.getContext("2d");
+const format = fixed(5);
 const tilt = 0.64;
 
 function project(u, w) {
@@ -69,20 +74,16 @@ function drawTorus(selected) {
   }
 }
 
-function updateTorus() {
-  const w = Number(tubeAngle.value) * Math.PI / 180;
-  const radius = 2 + Math.cos(w);
-  const curvature = Math.cos(w) / radius;
-  const acceleration = radius * Math.sin(w);
-  const difference = -curvature * radius ** 2 * acceleration;
-  const format = value => (Math.abs(value) < 1e-12 ? 0 : value).toFixed(5);
-  document.getElementById("angle-value").value = tubeAngle.value + "°";
-  document.getElementById("gaussian").textContent = format(curvature);
-  document.getElementById("sideways").textContent = format(acceleration);
-  document.getElementById("quartic").textContent = format(difference);
+function update() {
+  const w = tubeAngle.valueAsNumber * Math.PI / 180;
+  const state = torusParallel(w);
+  lab.querySelector("#angle-value").value = tubeAngle.value + "°";
+  lab.querySelector("#gaussian").textContent = format(state.curvature);
+  lab.querySelector("#sideways").textContent = format(state.acceleration);
+  lab.querySelector("#quartic").textContent = format(state.difference);
   if (context) drawTorus(w);
 }
 
-tubeAngle.addEventListener("input", updateTorus);
-updateTorus();
-document.getElementById("torus-lab").hidden = false;
+tubeAngle.addEventListener("input", update);
+update();
+lab.hidden = false;

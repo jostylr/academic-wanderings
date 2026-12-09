@@ -1,11 +1,12 @@
 import { flowState, focusState } from "./transport-models.mjs";
+import { fixed, resetInputs } from "./lab.mjs";
 
 const flowLab = document.getElementById("flow-lab");
 const controls = Object.fromEntries([
   ["d", "expansion"], ["s", "strain"], ["k", "shear"], ["t", "time"],
 ].map(([parameter, name]) => [parameter, flowLab.querySelector(`#flow-${name}`)]));
 const square = [[-0.5, -0.5], [0.5, -0.5], [0.5, 0.5], [-0.5, 0.5]];
-const format = value => (Math.abs(value) < 0.00005 ? 0 : value).toFixed(4);
+const format = fixed(4);
 
 function updateFlow() {
   const parameters = Object.fromEntries(Object.entries(controls).map(([key, input]) => [key, input.valueAsNumber]));
@@ -37,7 +38,7 @@ function updateFlow() {
 
 Object.values(controls).forEach(input => input.addEventListener("input", updateFlow));
 flowLab.querySelector("#flow-reset").addEventListener("click", () => {
-  for (const input of Object.values(controls)) input.value = input.defaultValue;
+  resetInputs(Object.values(controls));
   updateFlow();
 });
 updateFlow();
@@ -89,7 +90,7 @@ function updateFocus() {
 
 focusTime.addEventListener("input", updateFocus);
 focusLab.querySelector("#focus-reset").addEventListener("click", () => {
-  focusTime.value = focusTime.defaultValue;
+  resetInputs([focusTime]);
   updateFocus();
 });
 updateFocus();

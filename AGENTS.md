@@ -24,7 +24,9 @@ them. Preserve unrelated working-tree changes.
 | `docs/browse.html` | Complete static catalogue and its topic/category/tag metadata; browser filtering and sorting enhance it. |
 | `docs/style.css` | Shared responsive layout, typography, light/dark colors, math overflow, and experiment styles. |
 | `docs/math.js` | KaTeX auto-render initialization within `main`. |
-| `docs/*.js`, `docs/*.mjs` | Browser experiments, catalogue controls, and pure calculation modules. |
+| `docs/lab.mjs` | Shared experiment page code: number formatting, control reset and output mirroring, canvas sizing, theme colors, and redraw hooks. |
+| `docs/*-models.mjs`, `docs/*-methods.mjs`, `docs/collision-model.mjs`, `docs/conversion-model.mjs` | Pure calculation modules with no DOM access; these are what the tests import. |
+| other `docs/*.mjs`, `docs/math.js` | Page scripts for one experiment or the catalogue; they import a calculation module and `lab.mjs`. |
 | `tests/*.test.mjs`, `tools/check-site.py` | Dependency-free quantum/catalogue tests and static site checks. |
 | `tex/01-*.tex` through `tex/11-*.tex` | Standalone working manuscripts with their own preambles. |
 | `tex/*-review.md` | Editorial and mathematical triage, known defects, literature leads, and revision findings. |
@@ -190,6 +192,13 @@ do not establish a uniform convention by themselves.
   labeled, tables intelligible, canvas experiments accompanied by explanatory
   text or values, and the article readable without an experiment running.
   Existing experiments start hidden and are revealed by JavaScript.
+- Keep calculations out of page scripts. Put formulas in a DOM-free module that
+  a test can import, and use `docs/lab.mjs` for repeated page code instead of
+  copying a formatter, reset handler, or canvas setup into a new experiment.
+- Each article ends with a `page-dates` line holding two `<time datetime>`
+  values, created and last modified. The created date is fixed. Update the
+  last-modified date when the article's content changes; leave it alone for
+  site-wide mechanical edits. `tools/check-site.py` checks the format and order.
 - RatMath is an optional direction for interactive examples, linked at
   <https://calc.ratmath.com/>; the current experiments are plain browser
   JavaScript, with no installed RatMath dependency. Do not introduce a framework,
@@ -212,7 +221,7 @@ for file in docs/*.js docs/*.mjs; do node --check "$file" || exit; done
 python3 tools/check-site.py
 node --test tests/*.test.mjs
 
-# TeX build (requires latexmk, a TeX distribution, BibTeX, and scalable T1 fonts)
+# TeX build (requires latexmk, a TeX distribution with Latin Modern, and BibTeX)
 latexmk -cd -pdf -interaction=nonstopmode -halt-on-error tex/*.tex
 
 # Whitespace and scope review
@@ -228,10 +237,12 @@ citations/references and layout warnings even when compilation succeeds. Legacy
 cross-chapter references can remain unresolved; do not conceal them or repair
 articles outside the task scope.
 
-The manuscripts use T1 font encoding and `microtype`. If pdfTeX reports
-`auto expansion is only possible with scalable fonts`, check that scalable T1
-fonts (for example, CM-Super) are installed and available to TeX. Report the
-environment failure rather than changing article preambles just to pass a check.
+The manuscripts use T1 font encoding, Latin Modern (`lmodern`), and `microtype`.
+Latin Modern supplies scalable T1 fonts, so the build no longer depends on
+CM-Super. If pdfTeX still reports `auto expansion is only possible with scalable
+fonts`, check that the `lm` font package is installed. Report an environment
+failure rather than changing article preambles just to pass a check. The
+extraction script's preamble carries the same package.
 
 For website changes, check local file and fragment targets, serve the site, and
 inspect rendered equations and the browser console. Exercise affected controls

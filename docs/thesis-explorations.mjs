@@ -1,4 +1,5 @@
 import { iteratedCenter, spinOverlap } from "./trajectory-methods.mjs";
+import { prepareCanvas, redrawOnChange } from "./lab.mjs";
 
 function line(ctx, points, color, dashed = false) {
   ctx.beginPath();
@@ -104,26 +105,18 @@ function spinGradient(view, { strength, time }) {
 const experiments = { iterations, focus, circle, exchange, spinGradient };
 const lab = document.querySelector("[data-model]");
 const canvas = lab.querySelector("canvas");
-const ctx = canvas.getContext("2d");
 function draw() {
   const inputs = {};
   for (const input of lab.querySelectorAll("input")) {
     inputs[input.id] = input.valueAsNumber;
     lab.querySelector(`output[for="${input.id}"]`).value = input.value;
   }
-  const width = canvas.clientWidth, height = canvas.clientHeight;
-  const scale = window.devicePixelRatio || 1;
-  canvas.width = Math.round(scale * width);
-  canvas.height = Math.round(scale * height);
-  ctx.scale(scale, scale);
-  ctx.font = "13px system-ui";
-  ctx.lineWidth = 1.6;
-  const style = getComputedStyle(lab);
-  const view = { ctx, width, height, ink: style.color, accent: style.getPropertyValue("--link"), rule: style.getPropertyValue("--rule") };
+  const view = prepareCanvas(canvas, lab);
+  view.ctx.font = "13px system-ui";
+  view.ctx.lineWidth = 1.6;
   lab.querySelector('[role="status"]').textContent = experiments[lab.dataset.model](view, inputs);
 }
 lab.hidden = false;
 lab.addEventListener("input", draw);
-new ResizeObserver(draw).observe(canvas);
-window.matchMedia("(prefers-color-scheme: dark)").addEventListener("change", draw);
+redrawOnChange(draw, canvas);
 draw();

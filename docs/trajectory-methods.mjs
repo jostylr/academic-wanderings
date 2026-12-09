@@ -13,3 +13,10 @@ export function iteratedCenter(time, order) {
 export function spinOverlap(time, force) {
   return Math.exp(-(force ** 2) * (time ** 2 + time ** 4 / 4));
 }
+
+// Oscillator packet with center cos(t) (hbar = m = w = 1): every guided
+// point keeps its offset from the packet center.
+export const guidedPosition = (start, time) => start + Math.cos(time) - 1;
+
+// Classical oscillator released at rest from the same starting position.
+export const classicalPosition = (start, time) => start * Math.cos(time);

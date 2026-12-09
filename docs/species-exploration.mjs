@@ -1,9 +1,10 @@
 import { packetAt, speciesPackets, traceIdentity } from "./identity-models.mjs";
+import { fixed, resetInputs } from "./lab.mjs";
 
 const lab = document.getElementById("species-lab");
 const find = id => lab.querySelector(`#species-${id}`);
 const displacement = find("jiggle"), time = find("time"), comparison = find("compare");
-const format = value => (Math.abs(value) < 0.0005 ? 0 : value).toFixed(3);
+const format = fixed(3);
 const scale = 30;
 const screen = ([x, y]) => [380 + scale * x, 185 - scale * y];
 const outcome = state => state.weight >= 0.99 ? "A-like (A weight ≥ 99%)"
@@ -73,9 +74,7 @@ for (const [name, value] of [["negative", -0.04], ["positive", 0.04], ["balanced
   });
 }
 find("reset").addEventListener("click", () => {
-  displacement.value = displacement.defaultValue;
-  time.value = time.defaultValue;
-  comparison.checked = comparison.defaultChecked;
+  resetInputs([displacement, time, comparison]);
   recompute();
 });
 recompute();

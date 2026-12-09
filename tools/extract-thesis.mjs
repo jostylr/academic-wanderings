@@ -298,6 +298,7 @@ const preamble = String.raw`\documentclass[11pt]{article}
 \usepackage[margin=1in]{geometry}
 \usepackage{amsmath,amssymb,amsfonts,amsthm,mathtools,bm}
 \usepackage[T1]{fontenc}
+\usepackage{lmodern}
 \usepackage{microtype}
 \newtheorem{theorem}{Theorem}
 \newtheorem{lemma}{Lemma}
